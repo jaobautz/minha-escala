@@ -4,6 +4,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#0f151b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Minha escala">
     <title>Minha escala</title>
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
@@ -309,6 +314,10 @@
             gap: 8px
         }
 
+        .lbl-mob {
+            display: none
+        }
+
         /* Banner temporário de Diff da sincronização */
         .diff-banner {
             background: var(--surface);
@@ -418,13 +427,18 @@
 
         @media (max-width:1020px) {
             .stats-grid {
-                grid-template-columns: repeat(auto-fit, minmax(165px, 1fr))
+                grid-template-columns: repeat(3, minmax(0, 1fr))
             }
         }
 
-        @media (max-width:480px) {
+        @media (max-width:640px) {
             .stats-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr))
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px
+            }
+
+            .stats-grid .stat-card:nth-child(5) {
+                grid-column: 1 / -1
             }
         }
 
@@ -521,6 +535,11 @@
             min-width: 0
         }
 
+        #month {
+            min-width: 142px;
+            text-align: center
+        }
+
         /* Legenda do calendário */
         .legend {
             display: flex;
@@ -567,11 +586,12 @@
         }
 
         .day {
+            --stripe: transparent;
             display: flex;
             flex-direction: column;
             align-items: stretch;
             gap: 3px;
-            min-height: 102px;
+            min-height: 104px;
             padding: 7px 8px;
             text-align: left;
             overflow: hidden;
@@ -590,35 +610,41 @@
 
         /* Diferenciação sutil por faixa de turno (borda lateral + nuance) */
         .day.T.p-manha {
-            box-shadow: inset 4px 0 0 var(--sh-manha);
+            --stripe: var(--sh-manha);
+            box-shadow: inset 4px 0 0 var(--stripe);
             background: var(--sh-manha-bg)
         }
 
         .day.T.p-inter {
-            box-shadow: inset 4px 0 0 var(--sh-inter);
+            --stripe: var(--sh-inter);
+            box-shadow: inset 4px 0 0 var(--stripe);
             background: var(--sh-inter-bg)
         }
 
         .day.T.p-noite {
-            box-shadow: inset 4px 0 0 var(--sh-noite);
+            --stripe: var(--sh-noite);
+            box-shadow: inset 4px 0 0 var(--stripe);
             background: var(--sh-noite-bg)
         }
 
         .day.F {
+            --stripe: var(--off);
             background: var(--off-bg);
-            box-shadow: inset 4px 0 0 var(--off)
+            box-shadow: inset 4px 0 0 var(--stripe)
         }
 
         /* Feriado Escalado: destaque âmbar/vermelho */
         .day.holiday {
+            --stripe: var(--hol-border);
             border-color: var(--hol-border);
-            box-shadow: inset 4px 0 0 var(--hol-border)
+            box-shadow: inset 4px 0 0 var(--stripe)
         }
 
         .day.T.holiday {
+            --stripe: var(--hol-border);
             background: linear-gradient(155deg, var(--hol-bg) 0%, var(--work-bg) 95%);
             border: 1.5px solid var(--hol-border);
-            box-shadow: inset 4px 0 0 var(--hol-border)
+            box-shadow: inset 4px 0 0 var(--stripe)
         }
 
         .day.out {
@@ -641,8 +667,11 @@
         }
 
         .day.sel {
+            border-color: var(--ink);
             outline: 2.5px solid var(--ink);
-            outline-offset: -1px
+            outline-offset: 1px;
+            box-shadow: inset 4px 0 0 var(--stripe), 0 0 0 4px var(--work-bg), 0 4px 12px rgba(0, 0, 0, .16);
+            z-index: 2
         }
 
         .num {
@@ -697,34 +726,34 @@
         }
 
         .pill.p-manha {
-            background: var(--sh-manha-bg);
-            color: var(--sh-manha)
+            background: var(--surface);
+            color: var(--sh-manha);
+            border: 1px solid color-mix(in srgb, var(--sh-manha) 35%, transparent)
         }
 
         .pill.p-inter {
-            background: var(--sh-inter-bg);
-            color: var(--sh-inter)
+            background: var(--surface);
+            color: var(--sh-inter);
+            border: 1px solid color-mix(in srgb, var(--sh-inter) 35%, transparent)
         }
 
         .pill.p-noite {
-            background: var(--sh-noite-bg);
-            color: var(--sh-noite)
-        }
-
-        .shift-line {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 4px;
-            min-width: 0
+            background: var(--surface);
+            color: var(--sh-noite);
+            border: 1px solid color-mix(in srgb, var(--sh-noite) 35%, transparent)
         }
 
         .tag {
-            font-size: 11.5px;
+            display: block;
+            font-size: 12px;
+            line-height: 1.25;
             font-weight: 700;
             white-space: nowrap;
-            overflow: hidden;
             font-variant-numeric: tabular-nums
+        }
+
+        .tag-mob {
+            display: none
         }
 
         .T .tag {
@@ -733,26 +762,6 @@
 
         .F .tag {
             color: var(--off)
-        }
-
-        .ptag {
-            font-size: 10px;
-            font-weight: 600;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis
-        }
-
-        .p-manha .ptag {
-            color: var(--sh-manha)
-        }
-
-        .p-inter .ptag {
-            color: var(--sh-inter)
-        }
-
-        .p-noite .ptag {
-            color: var(--sh-noite)
         }
 
         .dlabel {
@@ -788,20 +797,103 @@
             font-weight: 600
         }
 
-        @media (max-width:620px) {
+        @media (max-width:640px) {
+            .wrap {
+                padding-block: 14px 36px;
+                padding-left: max(12px, env(safe-area-inset-left, 0px));
+                padding-right: max(12px, env(safe-area-inset-right, 0px));
+                gap: 12px
+            }
+
+            .app-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px
+            }
+
+            .header-actions {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 6px;
+                width: 100%
+            }
+
+            .header-actions button {
+                width: 100%;
+                min-height: 40px;
+                padding: 6px 4px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                font-size: 12.5px;
+                font-weight: 600;
+                white-space: nowrap
+            }
+
+            .lbl-desk {
+                display: none
+            }
+
+            .lbl-mob {
+                display: inline
+            }
+
+            .panel {
+                padding: 12px
+            }
+
+            #month {
+                min-width: 126px;
+                font-size: 16.5px
+            }
+
+            #paint {
+                flex: 1 1 100%;
+                text-align: center
+            }
+
             .grid {
                 gap: 3px
             }
 
             .day {
                 min-height: 66px;
-                padding: 4px
+                padding: 4px 2px;
+                align-items: center;
+                text-align: center
+            }
+
+            .day.T.p-manha,
+            .day.T.p-inter,
+            .day.T.p-noite,
+            .day.F,
+            .day.holiday,
+            .day.T.holiday {
+                box-shadow: inset 0 3px 0 var(--stripe)
+            }
+
+            .day.sel {
+                outline-width: 2px;
+                outline-offset: 0;
+                box-shadow: inset 0 3px 0 var(--stripe), 0 0 0 2px var(--work-bg)
             }
 
             .day.conf,
             .day.warn,
             .day.rest-warn {
-                padding: 3px
+                padding: 3px 1px
+            }
+
+            .num {
+                justify-content: center;
+                width: 100%;
+                font-size: 13px;
+                gap: 2px
+            }
+
+            .num .today {
+                padding: 0 5px
             }
 
             .pill {
@@ -809,23 +901,23 @@
                 padding: 0 3px
             }
 
-            .only-desk,
-            .ptag {
-                display: none
+            .only-desk {
+                display: none !important
             }
 
             .dlabel {
-                font-size: 9.5px
+                font-size: 9.5px;
+                max-width: 100%
             }
 
             .tag {
-                font-size: 10px
+                font-size: 10.5px
             }
 
             .ev {
                 font-size: 0;
                 height: 4px;
-                width: 100%;
+                width: 86%;
                 background: var(--muted);
                 border-radius: 3px
             }
@@ -836,6 +928,50 @@
 
             .ev.warn {
                 background: var(--warn)
+            }
+
+            dialog {
+                width: calc(100% - 24px);
+                max-width: calc(100vw - 24px);
+                margin: auto
+            }
+
+            dialog button,
+            .side .row button,
+            .panel .head button {
+                min-height: 40px
+            }
+
+            dialog input[type=text],
+            dialog input[type=date],
+            dialog input[type=time] {
+                min-height: 40px;
+                font-size: 16px
+            }
+        }
+
+        @media (max-width:560px) {
+            .day {
+                min-height: 62px;
+                padding: 4px 2px;
+                gap: 2px
+            }
+
+            .tag-desk {
+                display: none
+            }
+
+            .tag-mob {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                line-height: 1.15;
+                font-size: 10px
+            }
+
+            .dlabel,
+            .day .badges {
+                display: none !important
             }
         }
 
@@ -1106,6 +1242,12 @@
             font-size: 13px
         }
 
+        .qr-months {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px
+        }
+
         .qr-box {
             display: flex;
             flex-direction: column;
@@ -1144,8 +1286,8 @@
                 </div>
             </div>
             <div class="header-actions">
-                <button id="quickGoogleBtn" class="soft" type="button"><span id="googleDot" class="dot"></span><span id="quickGoogleLbl">Google Agenda</span></button>
-                <button id="qrBtn" class="soft" type="button">QR Code p/ Celular</button>
+                <button id="quickGoogleBtn" class="soft" type="button"><span id="googleDot" class="dot"></span><span id="quickGoogleLbl" class="lbl-desk">Google Agenda</span><span class="lbl-mob">Agenda</span></button>
+                <button id="qrBtn" class="soft" type="button"><span class="lbl-desk">QR Code p/ Celular</span><span class="lbl-mob">QR Celular</span></button>
                 <button id="toolsBtn" type="button">Ferramentas</button>
             </div>
         </header>
@@ -1331,7 +1473,8 @@
                 <button id="qrClose" class="sm" type="button">Fechar ✕</button>
             </div>
             <div class="dlg-content">
-                <p class="muted" id="qrDesc">Aponte a câmera do celular para o QR Code abaixo para abrir e importar automaticamente o mês visível.</p>
+                <p class="muted" id="qrDesc">Aponte a câmera do celular para o QR Code abaixo para sincronizar de uma só vez todos os meses cadastrados a partir do mês atual.</p>
+                <div id="qrMonths" class="qr-months" aria-label="Meses incluídos no QR Code"></div>
                 <div id="qrFileWarn" class="alert-box" hidden>
                     <strong>Atenção:</strong> você abriu o arquivo via <code>file://</code>. Informe abaixo a URL pública onde sua página está hospedada (GitHub Pages / Vercel) para gerar um QR Code acessível no celular.
                 </div>
@@ -1464,7 +1607,7 @@
                 const m = toMin(info.ini);
                 if (m < 9 * 60) return {key: 'manha', cls: 'p-manha', label: 'Manhã', short: 'Manhã'};
                 if (m < 12 * 60) return {key: 'inter', cls: 'p-inter', label: 'Intermediário', short: 'Interm.'};
-                return {key: 'noite', cls: 'p-noite', label: 'Tarde/Noite', short: 'Tarde/Noite'};
+                return {key: 'noite', cls: 'p-noite', label: 'Tarde/Noite', short: 'Noite'};
             }
             function shiftMins(info) {
                 if (info?.t !== 'T' || !info.ini || !info.fim) return 0;
@@ -1694,7 +1837,9 @@
                 if (opts.manual && srcMonth) {
                     const [sy, sm] = srcMonth.split('-').map(Number);
                     view = new Date(sy, sm - 1, 1);
-                    sel = entries[0]?.[0] || (srcMonth + '-01');
+                    const todayK = key(new Date());
+                    const firstInMonth = entries.find(([dk]) => dk.startsWith(srcMonth))?.[0];
+                    sel = todayK.startsWith(srcMonth) ? todayK : (firstInMonth || (srcMonth + '-01'));
                 }
                 if (!opts.silentDiff) showDiffBanner(diffs, !opts.manual);
                 if (ready) render(); else renderNexusStatus();
@@ -1805,7 +1950,7 @@
 
                     const num = el('span', 'num');
                     num.append(el('span', k === key(new Date()) ? 'today' : '', d.getDate()));
-                    if (isHol || rest) {
+                    if (isHol || rest || per) {
                         const badges = el('span', 'badges');
                         if (rest) {
                             const rp = el('span', 'pill rest', '<11h');
@@ -1818,16 +1963,19 @@
                             const hp = el('span', 'pill hol');
                             hp.append(document.createTextNode('Fer'), el('span', 'only-desk', 'iado'));
                             badges.append(hp);
+                        } else if (per) {
+                            badges.append(el('span', 'pill ' + per.cls + ' only-desk', per.short));
                         }
                         num.append(badges);
                     }
                     b.append(num);
 
                     if (info?.t === 'T') {
-                        const sline = el('span', 'shift-line');
-                        sline.append(el('span', 'tag', info.ini.slice(0, 5) + '–' + info.fim.slice(0, 5)));
-                        if (per && !isHol) sline.append(el('span', 'ptag', per.short));
-                        b.append(sline);
+                        const ini = info.ini.slice(0, 5), fim = info.fim.slice(0, 5);
+                        b.append(el('span', 'tag tag-desk', ini + '–' + fim));
+                        const tMob = el('span', 'tag tag-mob');
+                        tMob.append(el('span', '', ini), el('span', '', fim));
+                        b.append(tMob);
                     } else if (info?.t === 'F') {
                         b.append(el('span', 'tag', 'Folga'));
                     }
@@ -2338,7 +2486,11 @@
                 }
             };
 
-            /* ---------- Sincronização PC -> Celular via QR Code (#import=...) ---------- */
+            /* ---------- Sincronização PC -> Celular via QR Code Multi-Mês (#import=...) ---------- */
+            const fmtYm = ym => {
+                const [y, m] = String(ym || '').split('-').map(Number);
+                return (y && m) ? (cap(MESES[m - 1]) + '/' + y) : ym;
+            };
             function toB64Url(bytes) {
                 let bin = '';
                 for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
@@ -2352,59 +2504,104 @@
                 for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
                 return out;
             }
-            function packMonth(ym) {
-                const dias = docs['escala-' + ym]?.dias || {};
+            function getMonthsForQr() {
+                const curYm = mkey(new Date());
+                const allYms = Object.keys(docs)
+                    .filter(k => /^escala-\d{4}-\d{2}$/.test(k) && Object.keys(docs[k]?.dias || {}).length > 0)
+                    .map(k => k.slice(7))
+                    .sort();
+                const upcoming = allYms.filter(ym => ym >= curYm);
+                if (upcoming.length) return upcoming;
+                const visYm = mkey(view);
+                return allYms.includes(visYm) ? [visYm] : [];
+            }
+            function packMonths(yms) {
                 const people = [], hours = [], labels = [];
                 const idxOf = (arr, val) => {let i = arr.indexOf(val); if (i < 0) {i = arr.length; arr.push(val)} return i};
-                const d = {};
-                for (const [dd, info] of Object.entries(dias)) {
-                    if (!info) continue;
-                    const tCode = info.t === 'T' ? 1 : info.t === 'F' ? 2 : 0;
-                    const hIdx = info.t === 'T' ? idxOf(hours, info.ini.slice(0, 5) + '-' + info.fim.slice(0, 5)) : -1;
-                    const lIdx = info.label ? idxOf(labels, info.label) : -1;
-                    const hol = info.isHoliday ? 1 : 0;
-                    const team = info.folgasEquipe?.length ? info.folgasEquipe.map(n => idxOf(people, n)) : [];
-                    d[dd] = [tCode, hIdx, lIdx, hol, team];
-                }
+                const ms = {};
+                let totalDays = 0;
+                yms.forEach(ym => {
+                    const dias = docs['escala-' + ym]?.dias || {};
+                    const d = {};
+                    for (const [dd, info] of Object.entries(dias)) {
+                        if (!info) continue;
+                        const tCode = info.t === 'T' ? 1 : info.t === 'F' ? 2 : 0;
+                        const hIdx = info.t === 'T' ? idxOf(hours, info.ini.slice(0, 5) + '-' + info.fim.slice(0, 5)) : -1;
+                        const lIdx = info.label ? idxOf(labels, info.label) : -1;
+                        const hol = info.isHoliday ? 1 : 0;
+                        const team = info.folgasEquipe?.length ? info.folgasEquipe.map(n => idxOf(people, n)) : [];
+                        d[dd] = [tCode, hIdx, lIdx, hol, team];
+                        totalDays++;
+                    }
+                    if (Object.keys(d).length) ms[ym] = d;
+                });
                 return {
-                    v: 2,
-                    m: ym,
-                    u: docs.nexus?.user || '',
-                    s: docs.nexus?.syncedAt || Date.now(),
-                    p: people,
-                    h: hours,
-                    l: labels,
-                    d
+                    packed: {
+                        v: 3,
+                        u: docs.nexus?.user || '',
+                        s: docs.nexus?.syncedAt || Date.now(),
+                        p: people,
+                        h: hours,
+                        l: labels,
+                        ms
+                    },
+                    months: Object.keys(ms),
+                    totalDays
                 };
             }
-            function unpackMonth(pk) {
-                if (pk && pk.days && typeof pk.days === 'object') return pk;
-                if (!pk || !/^\d{4}-\d{2}$/.test(pk.m) || typeof pk.d !== 'object') return null;
-                const days = {};
-                for (const [dd, arr] of Object.entries(pk.d)) {
-                    if (!/^\d{2}$/.test(dd) || !Array.isArray(arr)) continue;
-                    const [tCode, hIdx, lIdx, hol, teamIdx] = arr;
-                    const item = {};
-                    if (tCode === 1) {
-                        const [ini, fim] = String(pk.h?.[hIdx] || '08:00-18:00').split('-');
-                        item.t = 'T'; item.ini = ini; item.fim = fim;
-                    } else if (tCode === 2) {
-                        item.t = 'F';
-                    }
-                    if (lIdx >= 0 && pk.l?.[lIdx]) item.label = pk.l[lIdx];
-                    if (hol) item.isHoliday = true;
-                    if (Array.isArray(teamIdx) && teamIdx.length) {
-                        item.folgasEquipe = teamIdx.map(i => pk.p?.[i]).filter(Boolean);
-                    }
-                    days[pk.m + '-' + dd] = item;
+            function unpackImportData(pk) {
+                if (pk && pk.days && typeof pk.days === 'object') {
+                    const mSet = new Set(Object.keys(pk.days).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).map(k => k.slice(0, 7)));
+                    if (pk.sourceMonth && /^\d{4}-\d{2}$/.test(pk.sourceMonth)) mSet.add(pk.sourceMonth);
+                    const months = [...mSet].sort();
+                    return {...pk, months, sourceMonth: pk.sourceMonth || months[0] || ''};
                 }
-                return {
-                    version: 1,
-                    syncedAt: Number(pk.s) || Date.now(),
-                    sourceMonth: pk.m,
-                    user: pk.u || '',
-                    days
+                const decodeDayMap = (ym, mapObj, daysOut) => {
+                    for (const [dd, arr] of Object.entries(mapObj || {})) {
+                        if (!/^\d{2}$/.test(dd) || !Array.isArray(arr)) continue;
+                        const [tCode, hIdx, lIdx, hol, teamIdx] = arr;
+                        const item = {};
+                        if (tCode === 1) {
+                            const [ini, fim] = String(pk.h?.[hIdx] || '08:00-18:00').split('-');
+                            item.t = 'T'; item.ini = ini; item.fim = fim;
+                        } else if (tCode === 2) {
+                            item.t = 'F';
+                        }
+                        if (lIdx >= 0 && pk.l?.[lIdx]) item.label = pk.l[lIdx];
+                        if (hol) item.isHoliday = true;
+                        if (Array.isArray(teamIdx) && teamIdx.length) {
+                            item.folgasEquipe = teamIdx.map(i => pk.p?.[i]).filter(Boolean);
+                        }
+                        daysOut[ym + '-' + dd] = item;
+                    }
                 };
+                if (pk && pk.ms && typeof pk.ms === 'object') {
+                    const days = {};
+                    const months = Object.keys(pk.ms).filter(ym => /^\d{4}-\d{2}$/.test(ym)).sort();
+                    if (!months.length) return null;
+                    months.forEach(ym => decodeDayMap(ym, pk.ms[ym], days));
+                    return {
+                        version: 1,
+                        syncedAt: Number(pk.s) || Date.now(),
+                        sourceMonth: months[0],
+                        months,
+                        user: pk.u || '',
+                        days
+                    };
+                }
+                if (pk && /^\d{4}-\d{2}$/.test(pk.m) && typeof pk.d === 'object') {
+                    const days = {};
+                    decodeDayMap(pk.m, pk.d, days);
+                    return {
+                        version: 1,
+                        syncedAt: Number(pk.s) || Date.now(),
+                        sourceMonth: pk.m,
+                        months: [pk.m],
+                        user: pk.u || '',
+                        days
+                    };
+                }
+                return null;
             }
             async function encodeImportToken(obj) {
                 const raw = new TextEncoder().encode(JSON.stringify(obj));
@@ -2436,42 +2633,69 @@
             const qrDlg = $('qrDlg');
             let currentQrLink = '';
             async function updateQrView() {
-                const ym = mkey(view);
-                const packed = packMonth(ym);
-                const dayCount = Object.keys(packed.d).length;
-                const box = $('qrBox'), msg = $('qrMsg');
+                let targetMonths = getMonthsForQr();
+                const box = $('qrBox'), msg = $('qrMsg'), mBox = $('qrMonths');
                 box.textContent = '';
+                mBox.textContent = '';
 
-                if (!dayCount) {
-                    box.append(el('p', 'muted', 'Nenhum turno ou folga registrado em ' + cap(MESES[view.getMonth()]) + ' ' + view.getFullYear() + '.'));
-                    msg.textContent = 'Preencha ou sincronize o mês antes de gerar o QR Code.';
+                if (!targetMonths.length) {
+                    box.append(el('p', 'muted', 'Nenhum turno ou folga cadastrado a partir do mês atual.'));
+                    msg.textContent = 'Preencha ou sincronize sua escala antes de gerar o QR Code.';
                     currentQrLink = '';
                     $('qrCopyLink').disabled = true;
                     return;
                 }
 
                 $('qrCopyLink').disabled = false;
-                const tokenStr = await encodeImportToken(packed);
                 const base = ($('qrBaseUrl').value.trim() || (location.origin + location.pathname)).replace(/#.*$/, '');
+                let bundle = packMonths(targetMonths);
+                let tokenStr = await encodeImportToken(bundle.packed);
                 currentQrLink = base + '#import=' + tokenStr;
 
+                const renderMonthBadges = yms => {
+                    mBox.textContent = '';
+                    yms.forEach(ym => {
+                        const n = Object.keys(docs['escala-' + ym]?.dias || {}).length;
+                        mBox.append(el('span', 'pill off', fmtYm(ym) + ' · ' + n + 'd'));
+                    });
+                };
+
                 if (typeof window.qrcode !== 'function') {
+                    renderMonthBadges(bundle.months);
                     box.append(el('p', 'muted', 'Biblioteca de QR Code indisponível offline. Use o botão "Copiar link" abaixo.'));
-                    msg.textContent = dayCount + ' dia(s) compactados no link.';
+                    msg.textContent = bundle.months.length + ' mês(es) · ' + bundle.totalDays + ' dia(s) compactados no link.';
                     return;
                 }
-                try {
-                    const qr = window.qrcode(0, currentQrLink.length > 750 ? 'L' : 'M');
-                    qr.addData(currentQrLink);
-                    qr.make();
-                    const tpl = document.createElement('template');
-                    tpl.innerHTML = qr.createSvgTag({cellSize: 5, margin: 2, scalable: true});
-                    const svg = tpl.content.querySelector('svg');
-                    if (svg) box.append(svg);
-                    msg.textContent = cap(MESES[view.getMonth()]) + ' ' + view.getFullYear() + ' · ' + dayCount + ' dia(s) incluídos';
-                } catch (err) {
-                    box.append(el('p', 'muted', 'Mês muito extenso para o QR Code. Use o botão "Copiar link" abaixo.'));
-                    msg.textContent = dayCount + ' dia(s) prontos no link.';
+
+                /* Caso haja muitos meses e ultrapasse a capacidade do QR, reduz do fim mantendo o máximo possível */
+                let activeYms = [...targetMonths];
+                let svg = null;
+                while (activeYms.length > 0) {
+                    bundle = packMonths(activeYms);
+                    tokenStr = await encodeImportToken(bundle.packed);
+                    currentQrLink = base + '#import=' + tokenStr;
+                    try {
+                        const qr = window.qrcode(0, currentQrLink.length > 700 ? 'L' : 'M');
+                        qr.addData(currentQrLink);
+                        qr.make();
+                        const tpl = document.createElement('template');
+                        tpl.innerHTML = qr.createSvgTag({cellSize: 5, margin: 2, scalable: true});
+                        svg = tpl.content.querySelector('svg');
+                        break;
+                    } catch (err) {
+                        activeYms.pop();
+                    }
+                }
+
+                renderMonthBadges(bundle.months);
+                if (svg) {
+                    box.append(svg);
+                    const mNames = bundle.months.map(fmtYm).join(', ');
+                    msg.textContent = (bundle.months.length === 1 ? '1 mês incluído: ' : bundle.months.length + ' meses incluídos: ')
+                        + mNames + ' (' + bundle.totalDays + ' dias)';
+                } else {
+                    box.append(el('p', 'muted', 'Dados muito extensos para o QR Code. Use o botão "Copiar link" abaixo.'));
+                    msg.textContent = bundle.totalDays + ' dia(s) prontos no link.';
                 }
             }
             $('qrBtn').onclick = () => {
@@ -2503,13 +2727,13 @@
                 if (!rawToken) return;
                 try {
                     const decoded = await decodeImportToken(rawToken);
-                    const payload = unpackMonth(decoded);
+                    const payload = unpackImportData(decoded);
                     if (!payload || !payload.days) throw new Error('invalid');
                     const entriesCount = Object.keys(payload.days).length;
-                    const [sy, sm] = (payload.sourceMonth || '').split('-').map(Number);
-                    const mLabel = (sy && sm) ? (cap(MESES[sm - 1]) + ' de ' + sy) : 'mês recebido';
-                    pendingHashPayload = payload;
-                    $('hashImportDesc').textContent = 'Recebida a escala de ' + mLabel
+                    const mList = (payload.months?.length ? payload.months : [payload.sourceMonth]).filter(Boolean);
+                    const mLabel = mList.length ? mList.map(fmtYm).join(', ') : 'escala recebida';
+                    pendingHashPayload = {...payload, months: mList};
+                    $('hashImportDesc').textContent = 'Recebida escala de ' + mLabel
                         + (payload.user ? ' (' + payload.user + ')' : '')
                         + ' com ' + entriesCount + ' dia(s) registrados, incluindo folgas da equipe. Deseja salvar neste dispositivo?';
                     if (hashDlg.showModal) hashDlg.showModal(); else hashDlg.setAttribute('open', '');
@@ -2520,15 +2744,65 @@
             $('hashImportCancel').onclick = () => {pendingHashPayload = null; closeDlg(hashDlg)};
             $('hashImportConfirm').onclick = () => {
                 if (!pendingHashPayload) return;
-                if (pendingHashPayload.sourceMonth) {
-                    docs['escala-' + pendingHashPayload.sourceMonth] = {dias: {}};
-                }
-                const res = applyNexusPayload(pendingHashPayload, {manual: true, force: true, silentDiff: true});
+                const mList = pendingHashPayload.months || [];
+                mList.forEach(ym => {
+                    if (/^\d{4}-\d{2}$/.test(ym)) docs['escala-' + ym] = {dias: {}};
+                });
+                const curYm = mkey(new Date());
+                const focusYm = mList.includes(curYm) ? curYm : (mList[0] || pendingHashPayload.sourceMonth);
+                const res = applyNexusPayload({...pendingHashPayload, sourceMonth: focusYm}, {manual: true, force: true, silentDiff: true});
                 pendingHashPayload = null;
                 closeDlg(hashDlg);
-                if (res.ok) save('Escala importada via QR Code');
+                if (res.ok) save('Escala sincronizada via QR Code (' + (mList.length || 1) + ' mês/meses)');
             };
             window.addEventListener('hashchange', checkUrlImportHash);
+
+            /* ---------- Modo App no Celular (PWA leve via Blob Manifest) ---------- */
+            function setupPwa() {
+                try {
+                    const svgIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">'
+                        + '<rect width="512" height="512" rx="112" fill="#0f151b"/>'
+                        + '<rect x="72" y="96" width="368" height="344" rx="44" fill="#18222d" stroke="#2c3b4b" stroke-width="12"/>'
+                        + '<path d="M72 140a44 44 0 0 1 44-44h280a44 44 0 0 1 44 44v44H72z" fill="#1d5687"/>'
+                        + '<rect x="148" y="64" width="28" height="64" rx="14" fill="#7cc0f5"/>'
+                        + '<rect x="336" y="64" width="28" height="64" rx="14" fill="#7cc0f5"/>'
+                        + '<rect x="116" y="224" width="80" height="68" rx="16" fill="#38bdf8"/>'
+                        + '<rect x="216" y="224" width="80" height="68" rx="16" fill="#818cf8"/>'
+                        + '<rect x="316" y="224" width="80" height="68" rx="16" fill="#5ad49a"/>'
+                        + '<rect x="116" y="316" width="80" height="68" rx="16" fill="#5ad49a"/>'
+                        + '<rect x="216" y="316" width="180" height="68" rx="16" fill="#fb923c"/>'
+                        + '</svg>';
+                    const iconUri = 'data:image/svg+xml;base64,' + btoa(svgIcon);
+
+                    const fav = el('link'); fav.rel = 'icon'; fav.type = 'image/svg+xml'; fav.href = iconUri;
+                    const touch = el('link'); touch.rel = 'apple-touch-icon'; touch.href = iconUri;
+                    document.head.append(fav, touch);
+
+                    if (!location.protocol.startsWith('http')) return;
+                    const startUrl = location.origin + location.pathname;
+                    const scopeUrl = location.origin + location.pathname.replace(/[^/]*$/, '');
+                    const manifest = {
+                        name: 'Minha escala',
+                        short_name: 'Minha escala',
+                        description: 'Escala de trabalho sincronizada com Nexus e Google Agenda',
+                        start_url: startUrl,
+                        scope: scopeUrl,
+                        display: 'standalone',
+                        orientation: 'portrait-primary',
+                        background_color: '#0f151b',
+                        theme_color: '#0f151b',
+                        icons: [
+                            {src: iconUri, sizes: 'any', type: 'image/svg+xml', purpose: 'any'},
+                            {src: iconUri, sizes: '512x512', type: 'image/svg+xml', purpose: 'maskable'}
+                        ]
+                    };
+                    const blob = new Blob([JSON.stringify(manifest)], {type: 'application/manifest+json'});
+                    const mLink = el('link');
+                    mLink.rel = 'manifest';
+                    mLink.href = URL.createObjectURL(blob);
+                    document.head.append(mLink);
+                } catch (e) { }
+            }
 
             /* ---------- Controles de Edição e Inicialização ---------- */
             SEM.forEach((s, i) => {
@@ -2578,6 +2852,7 @@
             };
 
             function boot() {
+                setupPwa();
                 docs = read(LS, {});
                 const c = read(EV, null);
                 if (c) {
