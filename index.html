@@ -1,0 +1,1538 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Minha escala</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+    <style>
+        /* Layout: resumo do mês, grade do calendário à esquerda, dia selecionado e cadastro à direita */
+        :root {
+            --bg: #eef1f4;
+            --surface: #fff;
+            --ink: #14202b;
+            --muted: #5b6977;
+            --line: #d5dce3;
+            --work: #1f5a8a;
+            --work-bg: #dcebf7;
+            --off: #1d7556;
+            --off-bg: #def1e8;
+            --bad: #b42e24;
+            --bad-bg: #fbe4e1;
+            --warn: #8a5a00;
+            --warn-bg: #fdefcc;
+            --hol: #6d28d9;
+            --hol-bg: #ede9fe;
+            --rest: #c2410c;
+            --rest-bg: #ffedd5;
+            --on-accent: #fff;
+            --display: 'Space Grotesk', system-ui, sans-serif;
+            --text: 'Inter', system-ui, sans-serif;
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0f151b;
+                --surface: #18212a;
+                --ink: #e6edf3;
+                --muted: #93a3b2;
+                --line: #2b3742;
+                --work: #7db8ea;
+                --work-bg: #17344d;
+                --off: #6fd0a8;
+                --off-bg: #153a2d;
+                --bad: #ff8d82;
+                --bad-bg: #49201d;
+                --warn: #f2c25b;
+                --warn-bg: #40300c;
+                --hol: #c4b5fd;
+                --hol-bg: #2b1d47;
+                --rest: #fdba74;
+                --rest-bg: #432009;
+                --on-accent: #0f151b;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0f151b;
+            --surface: #18212a;
+            --ink: #e6edf3;
+            --muted: #93a3b2;
+            --line: #2b3742;
+            --work: #7db8ea;
+            --work-bg: #17344d;
+            --off: #6fd0a8;
+            --off-bg: #153a2d;
+            --bad: #ff8d82;
+            --bad-bg: #49201d;
+            --warn: #f2c25b;
+            --warn-bg: #40300c;
+            --hol: #c4b5fd;
+            --hol-bg: #2b1d47;
+            --rest: #fdba74;
+            --rest-bg: #432009;
+            --on-accent: #0f151b;
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font: 14px/1.5 var(--text)
+        }
+
+        .wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding-block: 20px 40px;
+            padding-left: max(16px, env(safe-area-inset-left, 0px));
+            padding-right: max(16px, env(safe-area-inset-right, 0px));
+            display: flex;
+            flex-direction: column;
+            gap: 16px
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--display);
+            margin: 0;
+            text-wrap: balance
+        }
+
+        h1 {
+            font-size: 28px
+        }
+
+        h2 {
+            font-size: 18px
+        }
+
+        h3 {
+            font-size: 15px
+        }
+
+        p {
+            margin: 0
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        button,
+        input {
+            font: inherit;
+            color: inherit
+        }
+
+        button {
+            border: 1px solid var(--line);
+            background: var(--surface);
+            border-radius: 8px;
+            padding: 7px 12px;
+            cursor: pointer
+        }
+
+        button:hover {
+            border-color: var(--work)
+        }
+
+        button.primary {
+            background: var(--work);
+            border-color: var(--work);
+            color: var(--on-accent);
+            font-weight: 600
+        }
+
+        button[aria-pressed="true"] {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: var(--bg)
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: default
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--work);
+            outline-offset: 2px
+        }
+
+        input[type=date],
+        input[type=time] {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 6px 8px;
+            width: 100%;
+            min-width: 0
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center
+        }
+
+        .head {
+            justify-content: space-between
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 22px
+        }
+
+        .stats b {
+            font: 700 22px var(--display);
+            font-variant-numeric: tabular-nums;
+            margin-right: 6px
+        }
+
+        .stats .bad b {
+            color: var(--bad)
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 340px;
+            gap: 16px;
+            align-items: start
+        }
+
+        @media (max-width:860px) {
+            .layout {
+                grid-template-columns: minmax(0, 1fr)
+            }
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0
+        }
+
+        .side {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-width: 0
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 4px
+        }
+
+        .dow {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600
+        }
+
+        .day {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 2px;
+            min-height: 86px;
+            padding: 5px;
+            text-align: left;
+            overflow: hidden;
+            border-radius: 8px
+        }
+
+        .day.T {
+            background: var(--work-bg)
+        }
+
+        .day.F {
+            background: var(--off-bg)
+        }
+
+        .day.out {
+            opacity: .4
+        }
+
+        .day.conf {
+            border: 2px solid var(--bad);
+            padding: 4px
+        }
+
+        .day.warn {
+            border: 2px dashed var(--warn);
+            padding: 4px
+        }
+
+        .day.rest-warn {
+            border: 2px solid var(--rest);
+            padding: 4px
+        }
+
+        .day.holiday {
+            border-color: var(--hol);
+            box-shadow: inset 3px 0 0 var(--hol)
+        }
+
+        .day.T.holiday {
+            background: linear-gradient(160deg, var(--work-bg) 52%, var(--hol-bg) 100%)
+        }
+
+        .day.sel {
+            outline: 3px solid var(--ink);
+            outline-offset: -1px
+        }
+
+        .num {
+            font: 700 14px var(--display);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 3px
+        }
+
+        .badges {
+            display: inline-flex;
+            gap: 3px;
+            align-items: center;
+            min-width: 0
+        }
+
+        .pill {
+            font: 600 10px/1.3 var(--text);
+            padding: 1px 5px;
+            border-radius: 6px;
+            white-space: nowrap
+        }
+
+        .pill.hol {
+            background: var(--hol-bg);
+            color: var(--hol);
+            border: 1px solid var(--hol)
+        }
+
+        .pill.rest {
+            background: var(--rest-bg);
+            color: var(--rest);
+            border: 1px solid var(--rest)
+        }
+
+        .dlabel {
+            font-size: 11px;
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--muted)
+        }
+
+        .dlabel.hol {
+            color: var(--hol);
+            font-weight: 600
+        }
+
+        .num .today {
+            background: var(--ink);
+            color: var(--bg);
+            border-radius: 10px;
+            padding: 0 6px
+        }
+
+        .tag {
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden
+        }
+
+        .T .tag {
+            color: var(--work)
+        }
+
+        .F .tag {
+            color: var(--off)
+        }
+
+        .ev {
+            font-size: 11px;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .ev.bad {
+            color: var(--bad);
+            font-weight: 600
+        }
+
+        .ev.warn {
+            color: var(--warn);
+            font-weight: 600
+        }
+
+        @media (max-width:560px) {
+            .day {
+                min-height: 58px;
+                padding: 3px
+            }
+
+            .day.conf,
+            .day.warn,
+            .day.rest-warn {
+                padding: 2px
+            }
+
+            .pill {
+                font-size: 9px;
+                padding: 0 3px
+            }
+
+            .only-desk {
+                display: none
+            }
+
+            .dlabel {
+                font-size: 9.5px
+            }
+
+            .ev {
+                font-size: 0;
+                height: 5px;
+                width: 100%;
+                background: var(--muted);
+                border-radius: 3px
+            }
+
+            .ev.bad {
+                background: var(--bad)
+            }
+
+            .ev.warn {
+                background: var(--warn)
+            }
+
+            .tag {
+                font-size: 10px
+            }
+        }
+
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+        li {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 7px 9px;
+            overflow-wrap: anywhere
+        }
+
+        li.bad {
+            background: var(--bad-bg);
+            border-color: var(--bad)
+        }
+
+        li.warn {
+            background: var(--warn-bg);
+            border-color: var(--warn)
+        }
+
+        .stats .warn b {
+            color: var(--warn)
+        }
+
+        .stats .rest b {
+            color: var(--rest)
+        }
+
+        .stats .hol b {
+            color: var(--hol)
+        }
+
+        li.item {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center
+        }
+
+        li.item>button:not(.acao) {
+            flex: 1 1 220px;
+            min-width: 0;
+            width: auto
+        }
+
+        li button.acao {
+            width: auto;
+            flex: none;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            border-radius: 8px;
+            padding: 4px 10px
+        }
+
+        .week label {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 4px 8px;
+            cursor: pointer
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px
+        }
+
+        .two label {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            font-size: 12px;
+            color: var(--muted);
+            min-width: 0
+        }
+
+        .two input {
+            color: var(--ink);
+            font-size: 14px
+        }
+
+        details summary {
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        ol {
+            margin: 8px 0 0;
+            padding-left: 20px
+        }
+
+        #status {
+            font-size: 13px
+        }
+
+        body {
+            margin: 0
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        input[type=text],
+        textarea {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 6px 8px;
+            width: 100%;
+            min-width: 0;
+            font: inherit;
+            color: inherit
+        }
+
+        textarea.code {
+            font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            background: var(--bg);
+            resize: vertical
+        }
+
+        .head-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px
+        }
+
+        @media (max-width:640px) {
+            .head-right {
+                align-items: flex-start
+            }
+        }
+
+        .nexus-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px
+        }
+
+        .nexus-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--line);
+            margin-right: 5px;
+            vertical-align: middle
+        }
+
+        .nexus-dot.ok {
+            background: var(--off)
+        }
+
+        button.discreet {
+            font-size: 12px;
+            padding: 3px 9px;
+            color: var(--muted);
+            background: transparent
+        }
+
+        button.discreet:hover {
+            color: var(--ink);
+            background: var(--surface)
+        }
+
+        .day-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+        .chk {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            user-select: none;
+            width: fit-content
+        }
+
+        .alert-box {
+            border: 1px solid var(--rest);
+            background: var(--rest-bg);
+            border-radius: 8px;
+            padding: 7px 9px;
+            font-size: 12.5px
+        }
+
+        .alert-box strong {
+            color: var(--rest)
+        }
+
+        .swap-box {
+            border: 1px solid var(--line);
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+        .swap-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted)
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px
+        }
+
+        .chip {
+            font-size: 12px;
+            font-weight: 600;
+            background: var(--off-bg);
+            color: var(--off);
+            border: 1px solid var(--off);
+            border-radius: 999px;
+            padding: 2px 9px
+        }
+
+        dialog {
+            background: var(--surface);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 16px;
+            width: min(520px, calc(100vw - 32px));
+            box-shadow: 0 16px 40px rgba(0, 0, 0, .25)
+        }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, .45)
+        }
+
+        .dlg-body {
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrap">
+        <header class="row head">
+            <div>
+                <h1>Minha escala</h1>
+                <p class="muted">Dias de trabalho cruzados com os compromissos da sua agenda</p>
+            </div>
+            <div class="head-right">
+                <div class="nexus-bar">
+                    <span id="nexusStatus" class="muted" role="status"><span class="nexus-dot"></span>Nexus: aguardando sincronização</span>
+                    <button id="importJsonBtn" class="discreet" type="button">Importar JSON</button>
+                </div>
+                <p id="status" class="muted" role="status"></p>
+            </div>
+        </header>
+
+        <div class="stats" id="stats"></div>
+
+        <div class="layout">
+            <section class="panel">
+                <div class="row head">
+                    <div class="row">
+                        <button id="prev" aria-label="Mês anterior">‹</button>
+                        <h2 id="month"></h2>
+                        <button id="next" aria-label="Próximo mês">›</button>
+                        <button id="todayBtn">Hoje</button>
+                    </div>
+                    <button id="paint" aria-pressed="false" data-edit>Marcar tocando nos dias</button>
+                </div>
+                <p class="muted" id="paintHint" hidden>Cada toque alterna o dia entre trabalho, folga e sem marcação. O
+                    horário usado é o do formulário “Preencher vários dias”.</p>
+                <div class="grid" id="dows"></div>
+                <div class="grid" id="cal"></div>
+            </section>
+
+            <div class="side">
+                <section class="panel">
+                    <h3 id="dayTitle"></h3>
+                    <div class="row">
+                        <button id="setT" data-edit>Trabalho</button>
+                        <button id="setF" data-edit>Folga</button>
+                        <button id="setN" data-edit>Limpar</button>
+                    </div>
+                    <div class="two" id="dayHours">
+                        <label>Entrada<input type="time" id="dIni" data-edit></label>
+                        <label>Saída<input type="time" id="dFim" data-edit></label>
+                    </div>
+                    <div class="day-meta">
+                        <label class="chk"><input type="checkbox" id="dHoliday" data-edit> Feriado</label>
+                        <input type="text" id="dLabel" placeholder="Rótulo (ex.: Feriado: Natal, Turno de Plantão)"
+                            aria-label="Rótulo ou observação do dia" data-edit>
+                    </div>
+                    <div id="restAlert" class="alert-box" role="alert" hidden></div>
+                    <div id="teamOff" class="swap-box" hidden>
+                        <span class="swap-title">Colegas de folga neste dia</span>
+                        <div id="teamOffList" class="chips"></div>
+                    </div>
+                    <ul id="dayEvents"></ul>
+                </section>
+
+                <section class="panel">
+                    <h3>Preencher vários dias</h3>
+                    <p class="muted">Marque os dias da semana em que você trabalha. Os outros entram como folga.</p>
+                    <div class="row week" id="week"></div>
+                    <div class="two">
+                        <label>De<input type="date" id="from"></label>
+                        <label>Até<input type="date" id="to"></label>
+                        <label>Entrada<input type="time" id="ini" value="08:00"></label>
+                        <label>Saída<input type="time" id="fim" value="18:00"></label>
+                    </div>
+                    <button class="primary" id="fill" data-edit>Preencher período</button>
+                    <p class="muted" id="fillMsg" role="status"></p>
+                </section>
+
+                <section class="panel">
+                    <h3>Google Agenda</h3>
+                    <p class="muted" id="agInfo" role="status">Ainda não sincronizado.</p>
+                    <button class="primary" id="login">Entrar com Google</button>
+                    <button id="logout" hidden>Desconectar</button>
+                    <details id="setup">
+                        <summary>Configurar o acesso (só uma vez)</summary>
+                        <ol>
+                            <li>Abra console.cloud.google.com e crie um projeto.</li>
+                            <li>Ative a “Google Calendar API”.</li>
+                            <li>Em Google Auth Platform, preencha o nome do app, escolha público Externo e adicione seu
+                                e-mail em Usuários de teste.</li>
+                            <li>Em Clientes, crie um cliente do tipo Aplicativo da Web.</li>
+                            <li>Em Origens JavaScript autorizadas, coloque <strong id="origin"></strong></li>
+                            <li>Copie o ID do cliente e cole abaixo.</li>
+                        </ol>
+                        <input type="text" id="cid" placeholder="ID do cliente (…apps.googleusercontent.com)"
+                            aria-label="ID do cliente Google" autocomplete="off">
+                    </details>
+                    <p class="muted">Sua senha é digitada somente na janela do Google. Este site recebe permissão apenas
+                        para ler a agenda.</p>
+                </section>
+
+                <section class="panel">
+                    <h3>Portabilidade e Backup</h3>
+                    <p class="muted">Exporte os turnos e folgas do mês visível para sua agenda ou salve um backup completo.</p>
+                    <div class="row">
+                        <button id="exportIcs" type="button" data-edit>Exportar .ics</button>
+                        <button id="exportBackup" type="button" data-edit>Exportar Backup</button>
+                        <button id="restoreBackup" type="button" data-edit>Restaurar Backup</button>
+                        <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+                    </div>
+                    <p class="muted" id="portMsg" role="status"></p>
+                </section>
+            </div>
+        </div>
+
+        <section class="panel">
+            <h3 id="confTitle">Conflitos do mês</h3>
+            <ul id="conflicts"></ul>
+            <p class="muted">Conflito é um compromisso dentro do horário de trabalho. Possível conflito é um compromisso
+                nas 2 horas antes da entrada ou que começa menos de 1 hora depois da saída. Eventos marcados como
+                “Livre” na agenda não contam.</p>
+        </section>
+    </div>
+
+    <dialog id="importDlg" aria-labelledby="importDlgTitle">
+        <div class="dlg-body">
+            <h3 id="importDlgTitle">Importar JSON do Nexus</h3>
+            <p class="muted">Cole abaixo o payload JSON extraído do Nexus Agenda para atualizar a escala manualmente.</p>
+            <textarea id="importJsonText" class="code" rows="9"
+                placeholder='{"version":1,"syncedAt":1797345480000,"sourceMonth":"2026-12","user":"João Pedro","days":{...}}'></textarea>
+            <p id="importJsonMsg" class="muted" role="status"></p>
+            <div class="row" style="justify-content:flex-end">
+                <button id="importJsonCancel" type="button">Cancelar</button>
+                <button id="importJsonApply" class="primary" type="button">Aplicar escala</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="https://accounts.google.com/gsi/client" async></script>
+    <script>
+        const DEFAULT_GOOGLE_CLIENT_ID = '';
+
+        (function () {
+            const $ = id => document.getElementById(id);
+            const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+            const SEM = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+            const pad = n => String(n).padStart(2, '0');
+            const key = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+            const mkey = d => key(d).slice(0, 7);
+            const parse = s => {const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d)};
+            const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+            const hm = ms => {const d = new Date(ms); return pad(d.getHours()) + ':' + pad(d.getMinutes())};
+            const dmy = ms => key(new Date(ms)).split('-').reverse().join('/');
+            const el = (tag, cls, text) => {const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e};
+
+            const now = new Date();
+            let view = new Date(now.getFullYear(), now.getMonth(), 1), sel = key(now), painting = false, ready = false;
+            let docs = {};           // id -> corpo: escala-AAAA-MM, nexus, ignorados
+            let events = [];         // compromissos vindos do Google
+            const LS = 'minha-escala-v1';
+            const MIN_REST = 11 * 60; // 11 horas em minutos
+
+            /* ---------- armazenamento ---------- */
+            const read = (k, d) => {try {return JSON.parse(localStorage.getItem(k)) ?? d} catch (e) {return d} };
+            const write = (k, v) => {try {localStorage.setItem(k, JSON.stringify(v)); return true} catch (e) {return false} };
+            function save() {$('status').textContent = write(LS, docs) ? 'Escala salva neste navegador' : 'Este navegador não permitiu salvar.'}
+
+            /* ---------- escala e métricas ---------- */
+            const dayInfo = k => docs['escala-' + k.slice(0, 7)]?.dias?.[k.slice(8)] || null;
+            function cleanDay(raw) {
+                if (!raw || typeof raw !== 'object') return null;
+                const out = {};
+                if (raw.t === 'T') {
+                    out.t = 'T';
+                    out.ini = String(raw.ini || '08:00').slice(0, 5);
+                    out.fim = String(raw.fim || '18:00').slice(0, 5);
+                } else if (raw.t === 'F') {
+                    out.t = 'F';
+                }
+                if (typeof raw.label === 'string' && raw.label.trim()) out.label = raw.label.trim();
+                if (raw.isHoliday) out.isHoliday = true;
+                if (Array.isArray(raw.folgasEquipe)) {
+                    const team = raw.folgasEquipe.map(x => String(x).trim()).filter(Boolean);
+                    if (team.length) out.folgasEquipe = team;
+                }
+                return Object.keys(out).length ? out : null;
+            }
+            function putDay(k, info) {
+                const id = 'escala-' + k.slice(0, 7);
+                const doc = docs[id] ? {dias: {...docs[id].dias}} : {dias: {}};
+                const clean = cleanDay(info);
+                if (clean) doc.dias[k.slice(8)] = clean; else delete doc.dias[k.slice(8)];
+                docs[id] = doc; return id;
+            }
+            const formHours = () => ({ini: $('ini').value || '08:00', fim: $('fim').value || '18:00'});
+            function mark(k, t) {
+                const cur = dayInfo(k);
+                let next = null;
+                if (t === 'T') {
+                    const hrs = cur?.t === 'T' ? {ini: cur.ini, fim: cur.fim} : formHours();
+                    next = {...cur, t: 'T', ...hrs};
+                } else if (t === 'F') {
+                    next = {...cur, t: 'F'};
+                } else if (cur?.folgasEquipe?.length) {
+                    next = {folgasEquipe: cur.folgasEquipe};
+                }
+                putDay(k, next); save(); render();
+            }
+            const toMin = t => {const [h, m] = String(t || '00:00').split(':').map(Number); return (h || 0) * 60 + (m || 0)};
+            function shiftMins(info) {
+                if (info?.t !== 'T' || !info.ini || !info.fim) return 0;
+                let mins = toMin(info.fim) - toMin(info.ini);
+                if (mins <= 0) mins += 1440; // turno que vira a meia-noite
+                return mins;
+            }
+            function fmtHours(mins) {
+                const m = Math.max(0, Math.round(mins));
+                const h = Math.floor(m / 60), r = m % 60;
+                return r ? h + 'h' + pad(r) : h + 'h';
+            }
+            function restCheck(k) {
+                const cur = dayInfo(k);
+                if (cur?.t !== 'T' || !cur.ini || !cur.fim) return null;
+                const pk = key(addDays(parse(k), -1)), prev = dayInfo(pk);
+                if (prev?.t !== 'T' || !prev.ini || !prev.fim) return null;
+                const pIni = toMin(prev.ini);
+                let pFim = toMin(prev.fim);
+                if (pFim <= pIni) pFim += 1440;
+                const cIni = 1440 + toMin(cur.ini);
+                const restMins = cIni - pFim;
+                if (restMins >= MIN_REST) return null;
+                return {restMins, prevKey: pk, prevFim: prev.fim.slice(0, 5), curIni: cur.ini.slice(0, 5)};
+            }
+            function shift(k, info) {
+                const at = t => {const [h, m] = t.split(':').map(Number); const d = parse(k); d.setHours(h, m, 0, 0); return d.getTime()};
+                let a = at(info.ini), b = at(info.fim);
+                if (b <= a) {const d = new Date(b); d.setDate(d.getDate() + 1); b = d.getTime()}  // turno que vira a noite
+                return [a, b];
+            }
+
+            /* ---------- sincronização Nexus ---------- */
+            function renderNexusStatus() {
+                const box = $('nexusStatus'); box.textContent = '';
+                const nx = docs.nexus;
+                const dot = el('span', 'nexus-dot' + (nx?.syncedAt ? ' ok' : ''));
+                box.append(dot);
+                if (nx?.syncedAt) {
+                    const parts = ['Nexus'];
+                    if (nx.user) parts.push(nx.user);
+                    if (nx.sourceMonth) parts.push(nx.sourceMonth);
+                    box.append(document.createTextNode(parts.join(' · ') + ' · sinc. ' + dmy(nx.syncedAt) + ' às ' + hm(nx.syncedAt)));
+                } else {
+                    box.append(document.createTextNode('Nexus: aguardando sincronização'));
+                }
+            }
+
+            function applyNexusPayload(raw, opts = {}) {
+                const p = typeof raw === 'string' ? JSON.parse(raw) : raw;
+                if (!p || typeof p !== 'object' || !p.days || typeof p.days !== 'object' || Array.isArray(p.days)) {
+                    return {ok: false, reason: 'invalid'};
+                }
+                const ts = typeof p.syncedAt === 'number' && Number.isFinite(p.syncedAt)
+                    ? p.syncedAt
+                    : (typeof p.syncedAt === 'string' && Number.isFinite(Date.parse(p.syncedAt)) ? Date.parse(p.syncedAt) : (opts.manual ? Date.now() : NaN));
+                if (!Number.isFinite(ts)) return {ok: false, reason: 'no-timestamp'};
+
+                const prevTs = Number(docs.nexus?.syncedAt) || 0;
+                if (!opts.force && ts <= prevTs) {
+                    return {ok: false, reason: 'stale', prevTs};
+                }
+
+                const entries = Object.entries(p.days).filter(([dk]) => /^\d{4}-\d{2}-\d{2}$/.test(dk));
+                entries.forEach(([dk, val]) => putDay(dk, val));
+
+                const srcMonth = typeof p.sourceMonth === 'string' && /^\d{4}-\d{2}$/.test(p.sourceMonth)
+                    ? p.sourceMonth
+                    : (entries[0]?.[0]?.slice(0, 7) || '');
+
+                docs.nexus = {
+                    version: Number(p.version) || 1,
+                    syncedAt: ts,
+                    sourceMonth: srcMonth,
+                    user: typeof p.user === 'string' ? p.user.trim() : ''
+                };
+                write(LS, docs);
+                if (opts.manual && srcMonth) {
+                    const [sy, sm] = srcMonth.split('-').map(Number);
+                    view = new Date(sy, sm - 1, 1);
+                    sel = entries[0]?.[0] || (srcMonth + '-01');
+                }
+                if (ready) render(); else renderNexusStatus();
+                return {ok: true, updated: entries.length, sourceMonth: srcMonth};
+            }
+
+            window.addEventListener('nexus-escala-sync', e => {
+                try {
+                    const res = applyNexusPayload(e?.detail, {manual: false});
+                    if (res.ok) $('status').textContent = 'Sincronizado com Nexus (' + res.updated + ' dia(s) atualizados).';
+                } catch (err) {
+                    console.warn('[Minha escala] Falha ao processar nexus-escala-sync:', err);
+                }
+            });
+
+            /* ---------- cruzamento ---------- */
+            const monthEvents = () => events;
+            function touches(e, k) {
+                if (e.a) return e.d1 <= k && k < e.d2;
+                const a = parse(k).getTime(), b = addDays(parse(k), 1).getTime();
+                return e.s < b && (e.e > a || e.s >= a);
+            }
+            const ANTES = 2 * 36e5, DEPOIS = 36e5;  // margem antes da entrada e depois da saída
+            function level(e, a, b) {
+                if (e.f) return '';
+                if (e.a) return 'bad';
+                if (e.s < b && (e.e > a || e.s >= a)) return 'bad';
+                if (e.s < a && (e.e > a - ANTES || e.s >= a - ANTES)) return 'warn';
+                if (e.s >= b && e.s < b + DEPOIS) return 'warn';
+                return '';
+            }
+            function eventsOf(k) {
+                const info = dayInfo(k);
+                let list = monthEvents().filter(e => touches(e, k)).map(e => ({...e, nivel: ''}));
+                if (info?.t === 'T') {
+                    const [a, b] = shift(k, info);
+                    list.forEach(e => e.nivel = level(e, a, b));
+                    [-1, 1].forEach(lado => { // a margem ou o turno podem passar da meia-noite
+                        monthEvents().forEach(e => {
+                            if (e.a || list.some(x => x.id === e.id)) return;
+                            const nivel = level(e, a, b);
+                            if (nivel) list.push({...e, nivel, outro: lado < 0 ? ' (dia anterior)' : ' (dia seguinte)'});
+                        });
+                    });
+                    list.forEach(e => {if (e.nivel === 'warn') e.motivo = e.s < a ? 'perto da entrada' : 'logo após a saída'});
+                }
+                list.forEach(e => {if (e.nivel && docs.ignorados?.[e.id]) {e.nivel = ''; e.ign = 1} });
+                return list.sort((x, y) => (y.a ? 1 : 0) - (x.a ? 1 : 0) || (x.s || 0) - (y.s || 0));
+            }
+            const when = e => e.a ? 'Dia inteiro' : hm(e.s) + '–' + hm(e.e) + (e.outro || '');
+
+            /* ---------- tela ---------- */
+            function render() {
+                renderNexusStatus();
+                const y = view.getFullYear(), m = view.getMonth();
+                $('month').textContent = MESES[m][0].toUpperCase() + MESES[m].slice(1) + ' ' + y;
+                const cal = $('cal'); cal.textContent = '';
+                const start = addDays(view, -view.getDay());
+                const total = Math.ceil((view.getDay() + new Date(y, m + 1, 0).getDate()) / 7) * 7;
+                const count = {T: 0, F: 0, mins: 0, holWork: 0, rest: 0, bad: 0, warn: 0, off: 0};
+                const conflicts = [];
+
+                for (let i = 0; i < total; i++) {
+                    const d = addDays(start, i), k = key(d), info = dayInfo(k), evs = eventsOf(k), inside = d.getMonth() === m;
+                    const bad = evs.filter(e => e.nivel === 'bad'), warn = evs.filter(e => e.nivel === 'warn');
+                    const rest = restCheck(k);
+                    const isHol = Boolean(info?.isHoliday);
+
+                    if (inside) {
+                        if (info?.t === 'T') {
+                            count.T++;
+                            count.mins += shiftMins(info);
+                            if (isHol) count.holWork++;
+                        } else if (info?.t === 'F') {
+                            count.F++;
+                            count.off += evs.length;
+                        }
+                        if (rest) count.rest++;
+                        [...bad, ...warn].forEach(e => {count[e.nivel]++; conflicts.push({k, e, info})});
+                    }
+
+                    const borderCls = bad.length ? ' conf' : rest ? ' rest-warn' : warn.length ? ' warn' : '';
+                    const cls = 'day'
+                        + (info?.t ? ' ' + info.t : '')
+                        + (isHol ? ' holiday' : '')
+                        + (inside ? '' : ' out')
+                        + borderCls
+                        + (k === sel ? ' sel' : '');
+
+                    const b = el('button', cls);
+                    b.type = 'button';
+
+                    const num = el('span', 'num');
+                    num.append(el('span', k === key(now) ? 'today' : '', d.getDate()));
+                    if (isHol || rest) {
+                        const badges = el('span', 'badges');
+                        if (rest) {
+                            const rp = el('span', 'pill rest', '<11h');
+                            rp.title = rest.restMins <= 0
+                                ? 'Interjornada: turno sobreposto ao dia anterior'
+                                : 'Interjornada curta: ' + fmtHours(rest.restMins) + ' de descanso';
+                            badges.append(rp);
+                        }
+                        if (isHol) {
+                            const hp = el('span', 'pill hol');
+                            hp.append(document.createTextNode('Fer'), el('span', 'only-desk', 'iado'));
+                            badges.append(hp);
+                        }
+                        num.append(badges);
+                    }
+                    b.append(num);
+
+                    const tagText = info?.t === 'T'
+                        ? info.ini.slice(0, 5) + '–' + info.fim.slice(0, 5)
+                        : info?.t === 'F' ? 'Folga' : '';
+                    b.append(el('span', 'tag', tagText));
+
+                    if (info?.label || isHol) {
+                        const lbl = info?.label || (info?.t === 'T' ? 'Feriado escalado' : 'Feriado');
+                        b.append(el('span', 'dlabel' + (isHol ? ' hol' : ''), lbl));
+                    }
+
+                    const rank = {bad: 0, warn: 1, '': 2};
+                    [...evs].sort((x, y) => rank[x.nivel] - rank[y.nivel]).slice(0, 2).forEach(e => b.append(el('span', 'ev ' + e.nivel, e.t)));
+                    if (evs.length > 2) b.append(el('span', 'tag muted', '+' + (evs.length - 2)));
+
+                    const ariaState = info?.t === 'T' ? 'trabalho' : info?.t === 'F' ? 'folga' : 'sem marcação';
+                    b.setAttribute('aria-label',
+                        d.getDate() + ' de ' + MESES[d.getMonth()] + ', ' + ariaState
+                        + (isHol ? ', feriado' + (info?.label ? ' (' + info.label + ')' : '') : '')
+                        + (rest ? ', alerta de descanso interjornada menor que 11 horas' : '')
+                        + ', ' + evs.length + ' compromisso(s)'
+                        + (bad.length ? ', com conflito' : warn.length ? ', com possível conflito' : '')
+                    );
+                    b.onclick = () => {
+                        sel = k;
+                        if (painting && ready) {
+                            const cur = dayInfo(k);
+                            mark(k, !cur?.t ? 'T' : cur.t === 'T' ? 'F' : null);
+                        } else render();
+                    };
+                    cal.append(b);
+                }
+
+                const st = $('stats'); st.textContent = '';
+                const pl = (n, um, mais) => n === 1 ? um : mais;
+                const statItems = [
+                    [count.T, pl(count.T, 'dia de trabalho', 'dias de trabalho')],
+                    [fmtHours(count.mins), 'trabalhadas no mês'],
+                    [count.F, pl(count.F, 'folga', 'folgas')]
+                ];
+                if (count.holWork > 0) statItems.push([count.holWork, pl(count.holWork, 'feriado escalado', 'feriados escalados'), 'hol']);
+                if (count.rest > 0) statItems.push([count.rest, pl(count.rest, 'interjornada < 11h', 'interjornadas < 11h'), 'rest']);
+                statItems.push(
+                    [count.bad, pl(count.bad, 'conflito', 'conflitos'), 'bad'],
+                    [count.warn, pl(count.warn, 'possível conflito', 'possíveis conflitos'), 'warn'],
+                    [count.off, pl(count.off, 'compromisso em folga', 'compromissos em folgas')]
+                );
+                statItems.forEach(([n, l, c]) => {
+                    const active = typeof n === 'number' ? n > 0 : true;
+                    const s = el('span', c && active ? c : '');
+                    s.append(el('b', '', n), document.createTextNode(l));
+                    st.append(s);
+                });
+
+                const sd = parse(sel), info = dayInfo(sel), selRest = restCheck(sel);
+                $('dayTitle').textContent = SEM[sd.getDay()] + ', ' + sd.getDate() + ' de ' + MESES[sd.getMonth()];
+                $('setT').setAttribute('aria-pressed', info?.t === 'T');
+                $('setF').setAttribute('aria-pressed', info?.t === 'F');
+                $('dayHours').hidden = info?.t !== 'T';
+                if (info?.t === 'T') {
+                    if (document.activeElement !== $('dIni')) $('dIni').value = info.ini;
+                    if (document.activeElement !== $('dFim')) $('dFim').value = info.fim;
+                }
+                $('dHoliday').checked = Boolean(info?.isHoliday);
+                if (document.activeElement !== $('dLabel')) $('dLabel').value = info?.label || '';
+
+                const ra = $('restAlert'); ra.textContent = '';
+                if (selRest) {
+                    ra.hidden = false;
+                    const msg = selRest.restMins <= 0
+                        ? ' Turno sobreposto ao expediente do dia anterior (saída às ' + selRest.prevFim + ', entrada às ' + selRest.curIni + ').'
+                        : ' Apenas ' + fmtHours(selRest.restMins) + ' de descanso desde a saída às ' + selRest.prevFim + ' do dia anterior (mínimo de 11h).';
+                    ra.append(el('strong', '', 'Alerta de interjornada:'), document.createTextNode(msg));
+                } else {
+                    ra.hidden = true;
+                }
+
+                const teamBox = $('teamOff'), teamList = $('teamOffList');
+                teamList.textContent = '';
+                if (info?.folgasEquipe?.length) {
+                    teamBox.hidden = false;
+                    info.folgasEquipe.forEach(nome => teamList.append(el('span', 'chip', nome)));
+                } else {
+                    teamBox.hidden = true;
+                }
+
+                const ul = $('dayEvents'); ul.textContent = '';
+                const evs = eventsOf(sel);
+                evs.forEach(e => {
+                    const li = el('li', e.nivel);
+                    li.append(el('strong', '', e.t), el('div', 'muted', when(e) + (e.c ? ' · ' + e.c : '') + (e.f ? ' · Livre' : '') + (e.ign ? ' · ignorado' : '') + (e.nivel === 'bad' ? ' · conflito' : e.nivel === 'warn' ? ' · possível conflito, ' + e.motivo : '')));
+                    if (e.ign) {
+                        const r = el('button', 'acao', 'Voltar a avisar'); r.style.marginTop = '6px';
+                        r.onclick = () => {const n = {...docs.ignorados}; delete n[e.id]; docs.ignorados = n; save(); render()};
+                        li.append(r);
+                    }
+                    ul.append(li);
+                });
+                if (!evs.length) ul.append(el('li', 'muted', 'Sem compromissos neste dia.'));
+
+                const cl = $('conflicts'); cl.textContent = '';
+                $('confTitle').textContent = 'Conflitos de ' + MESES[m];
+                conflicts.forEach(({k, e, info}) => {
+                    const li = el('li', 'item ' + e.nivel), b = el('button'), d = parse(k);
+                    b.textContent = SEM[d.getDay()] + ' ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + ' · ' + (e.nivel === 'warn' ? 'Possível: ' : 'Conflito: ') + e.t + ' · ' + when(e) + ' (expediente ' + info.ini + '–' + info.fim + ')';
+                    b.onclick = () => {sel = k; render(); $('dayTitle').scrollIntoView({block: 'center'})};
+                    const ig = el('button', 'acao', 'Ignorar');
+                    ig.onclick = () => {docs.ignorados = {...docs.ignorados, [e.id]: 1}; save(); render()};
+                    li.append(b, ig); cl.append(li);
+                });
+                if (!conflicts.length) {
+                    const msg = !count.T ? 'Cadastre seus dias de trabalho para ver os conflitos.' : !lastSync ? 'Entre com o Google para ver os conflitos.' : 'Nenhum conflito neste mês.';
+                    cl.append(el('li', 'muted', msg));
+                }
+
+                $('logout').hidden = !token;
+                $('login').textContent = token ? 'Atualizar agora' : 'Entrar com Google';
+                document.querySelectorAll('[data-edit]').forEach(x => x.disabled = !ready);
+            }
+
+            /* ---------- Google Agenda ---------- */
+            const SCOPE = 'https://www.googleapis.com/auth/calendar.readonly';
+            const API = 'https://www.googleapis.com/calendar/v3';
+            const TK = 'minha-escala-token', EV = 'minha-escala-eventos', CID = 'minha-escala-cliente';
+            let token = null, lastSync = null, syncing = false, client = null, clientFor = '';
+            const say = t => $('agInfo').textContent = t;
+
+            async function get(path, params) {
+                const out = []; let page = '';
+                do {
+                    const q = new URLSearchParams({...params, ...(page ? {pageToken: page} : {})});
+                    const r = await fetch(API + path + '?' + q, {headers: {Authorization: 'Bearer ' + token.value}});
+                    if (!r.ok) {const e = new Error('http'); e.status = r.status; throw e}
+                    const j = await r.json(); out.push(...(j.items || [])); page = j.nextPageToken || '';
+                } while (page);
+                return out;
+            }
+            function convert(ev, cal) {
+                if (ev.status === 'cancelled' || ev.eventType === 'workingLocation') return null;
+                if (ev.iCalUID?.endsWith('@minha-escala.local')) return null;
+                if (ev.attendees?.some(a => a.self && a.responseStatus === 'declined')) return null;
+                const o = {id: cal.id + '|' + ev.id, t: ev.summary || '(sem título)', c: cal.summaryOverride || cal.summary || ''};
+                if (ev.transparency === 'transparent') o.f = 1;
+                if (ev.start?.date) {o.a = 1; o.d1 = ev.start.date; o.d2 = ev.end.date}
+                else if (ev.start?.dateTime) {o.s = Date.parse(ev.start.dateTime); o.e = Date.parse(ev.end.dateTime)}
+                else return null;
+                return o;
+            }
+            function disconnect(msg) {
+                token = null; try {sessionStorage.removeItem(TK)} catch (e) { }
+                say(msg); render();
+            }
+            async function sync() {
+                if (!token || syncing) return;
+                if (Date.now() >= token.until) return disconnect('O acesso venceu. Clique em Entrar com Google para atualizar.');
+                syncing = true; say('Buscando sua agenda…');
+                const mine = token;
+                try {
+                    const cals = (await get('/users/me/calendarList', {})).filter(c => c.selected || c.primary);
+                    const range = {
+                        singleEvents: 'true', maxResults: '2500',
+                        timeMin: new Date(now.getFullYear(), now.getMonth() - 2, 1).toISOString(),
+                        timeMax: new Date(now.getFullYear(), now.getMonth() + 13, 1).toISOString()
+                    };
+                    const all = [], failed = [];
+                    for (const cal of cals) {
+                        try {(await get('/calendars/' + encodeURIComponent(cal.id) + '/events', range)).forEach(ev => {const o = convert(ev, cal); if (o) all.push(o)})}
+                        catch (e) {if (e.status === 401 || cal.primary) throw e; failed.push(cal.summary)}
+                    }
+                    if (token !== mine) return;
+                    events = all; lastSync = Date.now(); write(EV, {events, lastSync});
+                    say(all.length + ' compromissos, atualizado às ' + hm(lastSync) + '.' + (failed.length ? ' Não li: ' + failed.join(', ') + '.' : ''));
+                } catch (e) {
+                    if (token !== mine) return;
+                    if (e.status === 401) return disconnect('O acesso venceu. Clique em Entrar com Google para atualizar.');
+                    say(e.status === 403 ? 'O Google recusou. Confira se a Google Calendar API está ativada no seu projeto.' : 'Não consegui buscar a agenda. Confira sua internet e tente de novo.');
+                } finally {syncing = false}
+                render();
+            }
+            $('login').onclick = () => {
+                if (token && Date.now() < token.until) return sync();
+                const id = $('cid').value.trim() || DEFAULT_GOOGLE_CLIENT_ID.trim();
+                if (!id) {$('setup').open = true; say('Falta o ID do cliente. Siga a configuração abaixo.'); $('cid').focus(); return }
+                if (location.protocol === 'file:') {say('Abra o site por http://localhost ou pelo seu domínio. O Google não aceita arquivo aberto direto.'); return }
+                if (!window.google?.accounts) {say('O login do Google ainda não carregou. Tente de novo em instantes.'); return }
+                if (clientFor !== id) {
+                    clientFor = id;
+                    client = google.accounts.oauth2.initTokenClient({
+                        client_id: id, scope: SCOPE,
+                        callback: r => {
+                            if (r.error || !r.access_token) {say('O acesso à agenda não foi autorizado.'); return }
+                            if (!google.accounts.oauth2.hasGrantedAllScopes(r, SCOPE)) {say('Marque a permissão de ver a agenda na janela do Google.'); return }
+                            token = {value: r.access_token, until: Date.now() + (Number(r.expires_in) - 60) * 1000};
+                            try {sessionStorage.setItem(TK, JSON.stringify(token))} catch (e) { }
+                            render(); sync();
+                        },
+                        error_callback: () => say('A janela do Google foi fechada ou bloqueada. Tente de novo.')
+                    });
+                }
+                client.requestAccessToken({prompt: ''});
+            };
+            $('logout').onclick = () => {
+                events = []; lastSync = null;
+                try {localStorage.removeItem(EV)} catch (e) { }
+                if (window.google?.accounts && token) google.accounts.oauth2.revoke(token.value, () => { });
+                disconnect('Desconectado.');
+            };
+            $('cid').onchange = () => write(CID, $('cid').value.trim());
+
+            /* ---------- portabilidade (.ics e backup .json) ---------- */
+            function downloadFile(name, content, mime) {
+                const blob = new Blob([content], {type: mime});
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = name;
+                document.body.append(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }
+            const escIcs = s => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+            function foldIcs(line) {
+                const enc = new TextEncoder();
+                if (enc.encode(line).length <= 75) return line;
+                let out = '', cur = '', bytes = 0;
+                for (const ch of line) {
+                    const b = enc.encode(ch).length;
+                    if (bytes + b > 75) {out += cur + '\r\n '; cur = ch; bytes = 1 + b}
+                    else {cur += ch; bytes += b}
+                }
+                return out + cur;
+            }
+            $('exportIcs').onclick = () => {
+                const y = view.getFullYear(), m = view.getMonth();
+                const lastDay = new Date(y, m + 1, 0).getDate();
+                const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+                const calTitle = 'Minha Escala - ' + MESES[m][0].toUpperCase() + MESES[m].slice(1) + ' ' + y;
+                const lines = [
+                    'BEGIN:VCALENDAR',
+                    'VERSION:2.0',
+                    'PRODID:-//Minha Escala//Nexus Sync//PT-BR',
+                    'CALSCALE:GREGORIAN',
+                    'METHOD:PUBLISH',
+                    'X-WR-CALNAME:' + escIcs(calTitle)
+                ];
+                let exported = 0;
+                for (let day = 1; day <= lastDay; day++) {
+                    const d = new Date(y, m, day), k = key(d), info = dayInfo(k);
+                    if (info?.t !== 'T' && info?.t !== 'F') continue;
+                    exported++;
+                    const d1 = k.replace(/-/g, '');
+                    lines.push('BEGIN:VEVENT');
+                    lines.push('UID:escala-' + k + '@minha-escala.local');
+                    lines.push('DTSTAMP:' + stamp);
+                    if (info.t === 'T') {
+                        const ini = info.ini.slice(0, 5), fim = info.fim.slice(0, 5);
+                        const overnight = toMin(fim) <= toMin(ini);
+                        const d2 = (overnight ? key(addDays(d, 1)) : k).replace(/-/g, '');
+                        const summary = 'Trabalho' + (info.label ? ' · ' + info.label : info.isHoliday ? ' · Feriado' : ' (' + ini + '–' + fim + ')');
+                        const desc = ['Expediente: ' + ini + ' às ' + fim];
+                        if (info.isHoliday) desc.push('Feriado escalado');
+                        if (info.label) desc.push('Rótulo: ' + info.label);
+                        if (info.folgasEquipe?.length) desc.push('Colegas de folga: ' + info.folgasEquipe.join(', '));
+                        lines.push('DTSTART:' + d1 + 'T' + ini.replace(':', '') + '00');
+                        lines.push('DTEND:' + d2 + 'T' + fim.replace(':', '') + '00');
+                        lines.push('SUMMARY:' + escIcs(summary));
+                        lines.push('DESCRIPTION:' + escIcs(desc.join('\n')));
+                        lines.push('TRANSP:OPAQUE');
+                    } else {
+                        const d2 = key(addDays(d, 1)).replace(/-/g, '');
+                        const summary = 'Folga' + (info.label ? ' · ' + info.label : info.isHoliday ? ' · Feriado' : '');
+                        const desc = ['Dia de folga'];
+                        if (info.isHoliday) desc.push('Feriado');
+                        if (info.label) desc.push('Rótulo: ' + info.label);
+                        lines.push('DTSTART;VALUE=DATE:' + d1);
+                        lines.push('DTEND;VALUE=DATE:' + d2);
+                        lines.push('SUMMARY:' + escIcs(summary));
+                        lines.push('DESCRIPTION:' + escIcs(desc.join('\n')));
+                        lines.push('TRANSP:TRANSPARENT');
+                    }
+                    lines.push('END:VEVENT');
+                }
+                if (!exported) {
+                    $('portMsg').textContent = 'Nenhum turno ou folga marcado neste mês para exportar.';
+                    return;
+                }
+                lines.push('END:VCALENDAR');
+                const icsContent = lines.map(foldIcs).join('\r\n') + '\r\n';
+                const fname = 'minha-escala-' + mkey(view) + '.ics';
+                downloadFile(fname, icsContent, 'text/calendar;charset=utf-8');
+                $('portMsg').textContent = 'Arquivo ' + fname + ' gerado com ' + exported + ' registro(s).';
+            };
+
+            $('exportBackup').onclick = () => {
+                const backup = {
+                    app: 'minha-escala',
+                    backupVersion: 1,
+                    exportedAt: new Date().toISOString(),
+                    docs
+                };
+                const fname = 'minha-escala-backup-' + key(new Date()) + '.json';
+                downloadFile(fname, JSON.stringify(backup, null, 2), 'application/json;charset=utf-8');
+                $('portMsg').textContent = 'Backup exportado (' + fname + ').';
+            };
+
+            $('restoreBackup').onclick = () => {$('restoreFile').value = ''; $('restoreFile').click()};
+            $('restoreFile').onchange = async e => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                try {
+                    const parsed = JSON.parse(await file.text());
+                    if (parsed && typeof parsed === 'object' && parsed.days && !parsed.docs) {
+                        const res = applyNexusPayload(parsed, {manual: true, force: true});
+                        if (res.ok) {
+                            $('portMsg').textContent = 'JSON do Nexus importado (' + res.updated + ' dia(s)).';
+                            $('status').textContent = 'Escala importada com sucesso';
+                            return;
+                        }
+                    }
+                    const rawDocs = (parsed && typeof parsed === 'object' && parsed.docs && typeof parsed.docs === 'object' && !Array.isArray(parsed.docs))
+                        ? parsed.docs
+                        : (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && Object.keys(parsed).some(k => k.startsWith('escala-') || k === 'nexus' || k === 'ignorados') ? parsed : null);
+                    if (!rawDocs) {
+                        $('portMsg').textContent = 'Arquivo inválido. Selecione um backup da Minha escala (.json).';
+                        return;
+                    }
+                    const nextDocs = {};
+                    for (const [k, v] of Object.entries(rawDocs)) {
+                        if (/^escala-\d{4}-\d{2}$/.test(k) && v && typeof v.dias === 'object') {
+                            const dias = {};
+                            for (const [dd, dv] of Object.entries(v.dias)) {
+                                if (/^\d{2}$/.test(dd)) {
+                                    const c = cleanDay(dv);
+                                    if (c) dias[dd] = c;
+                                }
+                            }
+                            nextDocs[k] = {dias};
+                        } else if (k === 'nexus' && v && typeof v === 'object') {
+                            nextDocs.nexus = {
+                                version: Number(v.version) || 1,
+                                syncedAt: Number(v.syncedAt) || 0,
+                                sourceMonth: typeof v.sourceMonth === 'string' ? v.sourceMonth : '',
+                                user: typeof v.user === 'string' ? v.user : ''
+                            };
+                        } else if (k === 'ignorados' && v && typeof v === 'object' && !Array.isArray(v)) {
+                            nextDocs.ignorados = {...v};
+                        }
+                    }
+                    docs = nextDocs;
+                    save(); render();
+                    $('portMsg').textContent = 'Backup restaurado com sucesso.';
+                } catch (err) {
+                    $('portMsg').textContent = 'Não foi possível ler o arquivo JSON.';
+                }
+            };
+
+            /* ---------- importação manual JSON do Nexus ---------- */
+            const dlg = $('importDlg');
+            $('importJsonBtn').onclick = () => {
+                $('importJsonMsg').textContent = '';
+                if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+                $('importJsonText').focus();
+            };
+            $('importJsonCancel').onclick = () => {if (dlg.close) dlg.close(); else dlg.removeAttribute('open')};
+            dlg.addEventListener('click', e => {if (e.target === dlg) $('importJsonCancel').click()});
+            $('importJsonApply').onclick = () => {
+                const txt = $('importJsonText').value.trim();
+                if (!txt) {$('importJsonMsg').textContent = 'Cole o conteúdo JSON antes de aplicar.'; return}
+                try {
+                    const parsed = JSON.parse(txt);
+                    let res = applyNexusPayload(parsed, {manual: true, force: false});
+                    if (!res.ok && res.reason === 'stale') {
+                        if (!confirm('Este JSON possui data igual ou anterior à última sincronização salva. Deseja aplicar mesmo assim?')) return;
+                        res = applyNexusPayload(parsed, {manual: true, force: true});
+                    }
+                    if (!res.ok) {
+                        $('importJsonMsg').textContent = 'Formato inválido: verifique se o objeto contém o campo "days".';
+                        return;
+                    }
+                    $('importJsonText').value = '';
+                    $('importJsonCancel').click();
+                    $('status').textContent = 'JSON importado (' + res.updated + ' dia(s) atualizados).';
+                } catch (err) {
+                    $('importJsonMsg').textContent = 'JSON malformado. Confira se copiou todo o texto corretamente.';
+                }
+            };
+
+            function boot() {
+                docs = read(LS, {});
+                const c = read(EV, null); if (c) {events = c.events; lastSync = c.lastSync; say('Última atualização às ' + hm(lastSync) + ' de ' + dmy(lastSync) + '.')}
+                $('cid').value = read(CID, '');
+                if (DEFAULT_GOOGLE_CLIENT_ID.trim()) $('cid').placeholder = 'Usando ID padrão da equipe (opcional sobrescrever)';
+                $('origin').textContent = location.protocol === 'file:' ? 'http://localhost:8000' : location.origin;
+                try {const t = JSON.parse(sessionStorage.getItem(TK)); if (t && t.until > Date.now()) token = t} catch (e) { }
+                ready = true; render(); sync();
+                window.dispatchEvent(new CustomEvent('nexus-escala-ready', {detail: {syncedAt: docs.nexus?.syncedAt || 0}}));
+                setInterval(sync, 5 * 60 * 1000);
+                document.addEventListener('visibilitychange', () => {if (!document.hidden && Date.now() - lastSync > 60000) sync()});
+            }
+
+            /* ---------- controles ---------- */
+            SEM.forEach((s, i) => {
+                $('dows').append(el('div', 'dow', s));
+                const l = el('label'), c = el('input'); c.type = 'checkbox'; c.id = 'w' + i; c.checked = i > 0 && i < 6;
+                l.append(c, document.createTextNode(s)); $('week').append(l);
+            });
+            $('from').value = key(now);
+            $('to').value = key(new Date(now.getFullYear(), now.getMonth() + 2, 0));
+            const go = n => {view = new Date(view.getFullYear(), view.getMonth() + n, 1); sel = key(view); render()};
+            $('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
+            $('todayBtn').onclick = () => {view = new Date(now.getFullYear(), now.getMonth(), 1); sel = key(now); render()};
+            $('paint').onclick = () => {painting = !painting; $('paint').setAttribute('aria-pressed', painting); $('paintHint').hidden = !painting};
+            $('setT').onclick = () => mark(sel, 'T'); $('setF').onclick = () => mark(sel, 'F'); $('setN').onclick = () => mark(sel, null);
+            ['dIni', 'dFim'].forEach(id => $(id).onchange = () => {
+                const cur = dayInfo(sel);
+                if (cur?.t !== 'T' || !$('dIni').value || !$('dFim').value) return;
+                putDay(sel, {...cur, t: 'T', ini: $('dIni').value, fim: $('dFim').value}); save(); render();
+            });
+            $('dHoliday').onchange = () => {
+                const cur = dayInfo(sel) || {};
+                putDay(sel, {...cur, isHoliday: $('dHoliday').checked}); save(); render();
+            };
+            $('dLabel').oninput = () => {
+                const cur = dayInfo(sel) || {};
+                putDay(sel, {...cur, label: $('dLabel').value}); save(); render();
+            };
+            $('fill').onclick = () => {
+                const a = $('from').value, b = $('to').value, msg = $('fillMsg');
+                if (!a || !b || b < a) {msg.textContent = 'Confira as datas: a final precisa ser igual ou posterior à inicial.'; return }
+                if ((parse(b) - parse(a)) / 864e5 > 400) {msg.textContent = 'Preencha no máximo um ano por vez.'; return }
+                const h = formHours(); let n = 0;
+                for (let d = parse(a); key(d) <= b; d = addDays(d, 1), n++) {
+                    const dk = key(d), cur = dayInfo(dk);
+                    const base = cur?.folgasEquipe?.length ? {folgasEquipe: cur.folgasEquipe} : {};
+                    putDay(dk, $('w' + d.getDay()).checked ? {...base, t: 'T', ...h} : {...base, t: 'F'});
+                }
+                save();
+                view = new Date(parse(a).getFullYear(), parse(a).getMonth(), 1); sel = a;
+                msg.textContent = n + ' dias preenchidos. Ajuste trocas e feriados tocando no dia.';
+                render();
+            };
+            boot();
+        })();
+    </script>
+</body>
+
+</html>
