@@ -6,76 +6,109 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Minha escala</title>
     <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
     <style>
-        /* Layout: resumo do mês, grade do calendário à esquerda, dia selecionado e cadastro à direita */
+        /* Minha escala v2 — Layout amplo 1360px, calendário à esquerda, painel focado à direita e modais de ferramentas */
         :root {
-            --bg: #eef1f4;
-            --surface: #fff;
-            --ink: #14202b;
-            --muted: #5b6977;
-            --line: #d5dce3;
-            --work: #1f5a8a;
-            --work-bg: #dcebf7;
-            --off: #1d7556;
-            --off-bg: #def1e8;
-            --bad: #b42e24;
-            --bad-bg: #fbe4e1;
+            --bg: #eef2f6;
+            --surface: #ffffff;
+            --surface-2: #f6f8fa;
+            --wknd-bg: #f3f6f9;
+            --wknd-head: #64748b;
+            --ink: #121d28;
+            --muted: #5a6877;
+            --line: #d6dee6;
+            --work: #1d5687;
+            --work-bg: #e3effa;
+            --sh-manha: #0284c7;
+            --sh-manha-bg: #e0f2fe;
+            --sh-inter: #4f46e5;
+            --sh-inter-bg: #e0e7ff;
+            --sh-noite: #7c3aed;
+            --sh-noite-bg: #ede9fe;
+            --off: #157347;
+            --off-bg: #dcf3e6;
+            --hol: #c2410c;
+            --hol-bg: #ffedd5;
+            --hol-border: #ea580c;
+            --bad: #b91c1c;
+            --bad-bg: #fee2e2;
             --warn: #8a5a00;
-            --warn-bg: #fdefcc;
-            --hol: #6d28d9;
-            --hol-bg: #ede9fe;
-            --rest: #c2410c;
-            --rest-bg: #ffedd5;
-            --on-accent: #fff;
+            --warn-bg: #fef3c7;
+            --rest: #be123c;
+            --rest-bg: #ffe4e6;
+            --on-accent: #ffffff;
+            --shadow: 0 1px 3px rgba(15, 23, 42, .05);
             --display: 'Space Grotesk', system-ui, sans-serif;
             --text: 'Inter', system-ui, sans-serif;
         }
 
         @media (prefers-color-scheme:dark) {
             :root:not([data-theme="light"]) {
-                --bg: #0f151b;
-                --surface: #18212a;
+                --bg: #0c1218;
+                --surface: #151e27;
+                --surface-2: #1b2631;
+                --wknd-bg: #111921;
+                --wknd-head: #94a3b8;
                 --ink: #e6edf3;
                 --muted: #93a3b2;
-                --line: #2b3742;
-                --work: #7db8ea;
-                --work-bg: #17344d;
-                --off: #6fd0a8;
-                --off-bg: #153a2d;
-                --bad: #ff8d82;
-                --bad-bg: #49201d;
-                --warn: #f2c25b;
-                --warn-bg: #40300c;
-                --hol: #c4b5fd;
-                --hol-bg: #2b1d47;
-                --rest: #fdba74;
-                --rest-bg: #432009;
-                --on-accent: #0f151b;
-                color-scheme: dark
+                --line: #283542;
+                --work: #7cc0f5;
+                --work-bg: #152d42;
+                --sh-manha: #38bdf8;
+                --sh-manha-bg: #0f2c40;
+                --sh-inter: #818cf8;
+                --sh-inter-bg: #1e2248;
+                --sh-noite: #c084fc;
+                --sh-noite-bg: #2c1d47;
+                --off: #5ad49a;
+                --off-bg: #123326;
+                --hol: #fb923c;
+                --hol-bg: #3b1e0e;
+                --hol-border: #f97316;
+                --bad: #fca5a5;
+                --bad-bg: #42181a;
+                --warn: #fcd34d;
+                --warn-bg: #3b2c0b;
+                --rest: #fda4af;
+                --rest-bg: #421423;
+                --on-accent: #0c1218;
+                --shadow: 0 1px 3px rgba(0, 0, 0, .25);
+                color-scheme: dark;
             }
         }
 
         :root[data-theme="dark"] {
-            --bg: #0f151b;
-            --surface: #18212a;
+            --bg: #0c1218;
+            --surface: #151e27;
+            --surface-2: #1b2631;
+            --wknd-bg: #111921;
+            --wknd-head: #94a3b8;
             --ink: #e6edf3;
             --muted: #93a3b2;
-            --line: #2b3742;
-            --work: #7db8ea;
-            --work-bg: #17344d;
-            --off: #6fd0a8;
-            --off-bg: #153a2d;
-            --bad: #ff8d82;
-            --bad-bg: #49201d;
-            --warn: #f2c25b;
-            --warn-bg: #40300c;
-            --hol: #c4b5fd;
-            --hol-bg: #2b1d47;
-            --rest: #fdba74;
-            --rest-bg: #432009;
-            --on-accent: #0f151b;
-            color-scheme: dark
+            --line: #283542;
+            --work: #7cc0f5;
+            --work-bg: #152d42;
+            --sh-manha: #38bdf8;
+            --sh-manha-bg: #0f2c40;
+            --sh-inter: #818cf8;
+            --sh-inter-bg: #1e2248;
+            --sh-noite: #c084fc;
+            --sh-noite-bg: #2c1d47;
+            --off: #5ad49a;
+            --off-bg: #123326;
+            --hol: #fb923c;
+            --hol-bg: #3b1e0e;
+            --hol-border: #f97316;
+            --bad: #fca5a5;
+            --bad-bg: #42181a;
+            --warn: #fcd34d;
+            --warn-bg: #3b2c0b;
+            --rest: #fda4af;
+            --rest-bg: #421423;
+            --on-accent: #0c1218;
+            --shadow: 0 1px 3px rgba(0, 0, 0, .25);
+            color-scheme: dark;
         }
 
         * {
@@ -83,20 +116,25 @@
         }
 
         body {
+            margin: 0;
             background: var(--bg);
             color: var(--ink);
             font: 14px/1.5 var(--text)
         }
 
+        [hidden] {
+            display: none !important
+        }
+
         .wrap {
-            max-width: 1120px;
+            max-width: 1360px;
             margin: 0 auto;
-            padding-block: 20px 40px;
-            padding-left: max(16px, env(safe-area-inset-left, 0px));
-            padding-right: max(16px, env(safe-area-inset-right, 0px));
+            padding-block: 18px 44px;
+            padding-left: max(18px, env(safe-area-inset-left, 0px));
+            padding-right: max(18px, env(safe-area-inset-right, 0px));
             display: flex;
             flex-direction: column;
-            gap: 16px
+            gap: 14px
         }
 
         h1,
@@ -108,11 +146,12 @@
         }
 
         h1 {
-            font-size: 28px
+            font-size: 26px;
+            letter-spacing: -.02em
         }
 
         h2 {
-            font-size: 18px
+            font-size: 19px
         }
 
         h3 {
@@ -128,7 +167,8 @@
         }
 
         button,
-        input {
+        input,
+        textarea {
             font: inherit;
             color: inherit
         }
@@ -138,10 +178,11 @@
             background: var(--surface);
             border-radius: 8px;
             padding: 7px 12px;
-            cursor: pointer
+            cursor: pointer;
+            transition: border-color .15s, background .15s
         }
 
-        button:hover {
+        button:hover:not(:disabled) {
             border-color: var(--work)
         }
 
@@ -152,10 +193,22 @@
             font-weight: 600
         }
 
+        button.soft {
+            background: var(--surface-2);
+            font-weight: 500
+        }
+
+        button.sm {
+            padding: 4px 9px;
+            font-size: 12px;
+            border-radius: 7px
+        }
+
         button[aria-pressed="true"] {
             background: var(--ink);
             border-color: var(--ink);
-            color: var(--bg)
+            color: var(--bg);
+            font-weight: 600
         }
 
         button:disabled {
@@ -169,13 +222,21 @@
         }
 
         input[type=date],
-        input[type=time] {
+        input[type=time],
+        input[type=text],
+        textarea {
             background: var(--surface);
             border: 1px solid var(--line);
             border-radius: 8px;
-            padding: 6px 8px;
+            padding: 6px 9px;
             width: 100%;
             min-width: 0
+        }
+
+        textarea.code {
+            font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            background: var(--surface-2);
+            resize: vertical
         }
 
         .row {
@@ -189,30 +250,253 @@
             justify-content: space-between
         }
 
-        .stats {
+        /* Cabeçalho */
+        .app-header {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px 22px
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px
         }
 
-        .stats b {
-            font: 700 22px var(--display);
-            font-variant-numeric: tabular-nums;
-            margin-right: 6px
+        .brand-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap
         }
 
-        .stats .bad b {
+        .v-badge {
+            font: 700 11px/1 var(--display);
+            color: var(--work);
+            background: var(--work-bg);
+            padding: 3px 7px;
+            border-radius: 999px
+        }
+
+        .meta-line {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 14px;
+            font-size: 12.5px;
+            margin-top: 2px
+        }
+
+        .dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--line);
+            margin-right: 5px;
+            vertical-align: middle
+        }
+
+        .dot.ok {
+            background: var(--off)
+        }
+
+        .dot.live {
+            background: var(--work);
+            box-shadow: 0 0 0 3px var(--work-bg)
+        }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px
+        }
+
+        /* Banner temporário de Diff da sincronização */
+        .diff-banner {
+            background: var(--surface);
+            border: 1px solid var(--work);
+            border-left: 4px solid var(--work);
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: var(--shadow)
+        }
+
+        .diff-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px
+        }
+
+        .diff-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px
+        }
+
+        .diff-chip {
+            font-size: 12px;
+            padding: 3px 9px;
+            border-radius: 7px;
+            background: var(--surface-2);
+            border: 1px solid var(--line);
+            cursor: pointer
+        }
+
+        .diff-chip:hover {
+            border-color: var(--work)
+        }
+
+        /* Faixa "Agora / Próximo Turno" */
+        .now-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 11px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow)
+        }
+
+        .now-card.active {
+            border-color: var(--work);
+            background: linear-gradient(90deg, var(--work-bg) 0%, var(--surface) 55%)
+        }
+
+        .now-card.off {
+            border-color: var(--off);
+            background: linear-gradient(90deg, var(--off-bg) 0%, var(--surface) 55%)
+        }
+
+        .now-main {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .now-tag {
+            font: 700 11px/1 var(--display);
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: var(--surface-2);
+            color: var(--muted)
+        }
+
+        .now-card.active .now-tag {
+            background: var(--work);
+            color: var(--on-accent)
+        }
+
+        .now-card.off .now-tag {
+            background: var(--off);
+            color: var(--on-accent)
+        }
+
+        .now-text {
+            font-weight: 600;
+            font-size: 14.5px
+        }
+
+        .now-sub {
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        /* Cards de Métricas (#stats) */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 10px
+        }
+
+        @media (max-width:1020px) {
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(165px, 1fr))
+            }
+        }
+
+        @media (max-width:480px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            padding: 11px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            box-shadow: var(--shadow);
+            min-width: 0
+        }
+
+        .stat-lbl {
+            font-size: 11.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .stat-val {
+            font: 700 24px/1.2 var(--display);
+            font-variant-numeric: tabular-nums
+        }
+
+        .stat-sub {
+            font-size: 12px;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .stat-card.work .stat-val {
+            color: var(--work)
+        }
+
+        .stat-card.off .stat-val {
+            color: var(--off)
+        }
+
+        .stat-card.hol .stat-val {
+            color: var(--hol)
+        }
+
+        .stat-card.bad {
+            border-color: var(--bad)
+        }
+
+        .stat-card.bad .stat-val {
             color: var(--bad)
         }
 
+        .stat-card.warn .stat-val {
+            color: var(--warn)
+        }
+
+        /* Layout Principal 2 Colunas */
         .layout {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) 340px;
+            grid-template-columns: minmax(0, 1fr) 360px;
             gap: 16px;
             align-items: start
         }
 
-        @media (max-width:860px) {
+        @media (max-width:960px) {
             .layout {
                 grid-template-columns: minmax(0, 1fr)
             }
@@ -222,11 +506,12 @@
             background: var(--surface);
             border: 1px solid var(--line);
             border-radius: 12px;
-            padding: 14px;
+            padding: 16px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            min-width: 0
+            gap: 12px;
+            min-width: 0;
+            box-shadow: var(--shadow)
         }
 
         .side {
@@ -236,69 +521,127 @@
             min-width: 0
         }
 
+        /* Legenda do calendário */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+            font-size: 11.5px;
+            color: var(--muted);
+            padding-top: 2px
+        }
+
+        .leg-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px
+        }
+
+        .leg-swatch {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            display: inline-block
+        }
+
+        /* Grade do Calendário */
         .grid {
             display: grid;
             grid-template-columns: repeat(7, minmax(0, 1fr));
-            gap: 4px
+            gap: 6px
         }
 
         .dow {
             text-align: center;
             color: var(--muted);
             font-size: 12px;
-            font-weight: 600
+            font-weight: 600;
+            padding: 4px 0;
+            border-radius: 6px
+        }
+
+        .dow.wknd {
+            background: var(--wknd-bg);
+            color: var(--wknd-head);
+            font-weight: 700
         }
 
         .day {
             display: flex;
             flex-direction: column;
             align-items: stretch;
-            gap: 2px;
-            min-height: 86px;
-            padding: 5px;
+            gap: 3px;
+            min-height: 102px;
+            padding: 7px 8px;
             text-align: left;
             overflow: hidden;
-            border-radius: 8px
+            border-radius: 9px;
+            background: var(--surface);
+            position: relative
+        }
+
+        .day.wknd {
+            background: var(--wknd-bg)
         }
 
         .day.T {
             background: var(--work-bg)
         }
 
+        /* Diferenciação sutil por faixa de turno (borda lateral + nuance) */
+        .day.T.p-manha {
+            box-shadow: inset 4px 0 0 var(--sh-manha);
+            background: var(--sh-manha-bg)
+        }
+
+        .day.T.p-inter {
+            box-shadow: inset 4px 0 0 var(--sh-inter);
+            background: var(--sh-inter-bg)
+        }
+
+        .day.T.p-noite {
+            box-shadow: inset 4px 0 0 var(--sh-noite);
+            background: var(--sh-noite-bg)
+        }
+
         .day.F {
-            background: var(--off-bg)
+            background: var(--off-bg);
+            box-shadow: inset 4px 0 0 var(--off)
+        }
+
+        /* Feriado Escalado: destaque âmbar/vermelho */
+        .day.holiday {
+            border-color: var(--hol-border);
+            box-shadow: inset 4px 0 0 var(--hol-border)
+        }
+
+        .day.T.holiday {
+            background: linear-gradient(155deg, var(--hol-bg) 0%, var(--work-bg) 95%);
+            border: 1.5px solid var(--hol-border);
+            box-shadow: inset 4px 0 0 var(--hol-border)
         }
 
         .day.out {
-            opacity: .4
+            opacity: .38
         }
 
         .day.conf {
             border: 2px solid var(--bad);
-            padding: 4px
-        }
-
-        .day.warn {
-            border: 2px dashed var(--warn);
-            padding: 4px
+            padding: 6px 7px
         }
 
         .day.rest-warn {
             border: 2px solid var(--rest);
-            padding: 4px
+            padding: 6px 7px
         }
 
-        .day.holiday {
-            border-color: var(--hol);
-            box-shadow: inset 3px 0 0 var(--hol)
-        }
-
-        .day.T.holiday {
-            background: linear-gradient(160deg, var(--work-bg) 52%, var(--hol-bg) 100%)
+        .day.warn {
+            border: 2px dashed var(--warn);
+            padding: 6px 7px
         }
 
         .day.sel {
-            outline: 3px solid var(--ink);
+            outline: 2.5px solid var(--ink);
             outline-offset: -1px
         }
 
@@ -308,6 +651,17 @@
             justify-content: space-between;
             align-items: center;
             gap: 3px
+        }
+
+        .day.wknd .num>span:first-child:not(.today) {
+            color: var(--wknd-head)
+        }
+
+        .num .today {
+            background: var(--ink);
+            color: var(--bg);
+            border-radius: 10px;
+            padding: 0 7px
         }
 
         .badges {
@@ -320,20 +674,85 @@
         .pill {
             font: 600 10px/1.3 var(--text);
             padding: 1px 5px;
-            border-radius: 6px;
+            border-radius: 5px;
             white-space: nowrap
         }
 
         .pill.hol {
             background: var(--hol-bg);
             color: var(--hol);
-            border: 1px solid var(--hol)
+            border: 1px solid var(--hol-border)
         }
 
         .pill.rest {
             background: var(--rest-bg);
             color: var(--rest);
             border: 1px solid var(--rest)
+        }
+
+        .pill.off {
+            background: var(--off-bg);
+            color: var(--off);
+            border: 1px solid var(--off)
+        }
+
+        .pill.p-manha {
+            background: var(--sh-manha-bg);
+            color: var(--sh-manha)
+        }
+
+        .pill.p-inter {
+            background: var(--sh-inter-bg);
+            color: var(--sh-inter)
+        }
+
+        .pill.p-noite {
+            background: var(--sh-noite-bg);
+            color: var(--sh-noite)
+        }
+
+        .shift-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            min-width: 0
+        }
+
+        .tag {
+            font-size: 11.5px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            font-variant-numeric: tabular-nums
+        }
+
+        .T .tag {
+            color: var(--ink)
+        }
+
+        .F .tag {
+            color: var(--off)
+        }
+
+        .ptag {
+            font-size: 10px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .p-manha .ptag {
+            color: var(--sh-manha)
+        }
+
+        .p-inter .ptag {
+            color: var(--sh-inter)
+        }
+
+        .p-noite .ptag {
+            color: var(--sh-noite)
         }
 
         .dlabel {
@@ -350,34 +769,13 @@
             font-weight: 600
         }
 
-        .num .today {
-            background: var(--ink);
-            color: var(--bg);
-            border-radius: 10px;
-            padding: 0 6px
-        }
-
-        .tag {
-            font-size: 11px;
-            font-weight: 600;
-            white-space: nowrap;
-            overflow: hidden
-        }
-
-        .T .tag {
-            color: var(--work)
-        }
-
-        .F .tag {
-            color: var(--off)
-        }
-
         .ev {
             font-size: 11px;
             line-height: 1.3;
             white-space: nowrap;
             overflow: hidden;
-            text-overflow: ellipsis
+            text-overflow: ellipsis;
+            color: var(--muted)
         }
 
         .ev.bad {
@@ -390,24 +788,29 @@
             font-weight: 600
         }
 
-        @media (max-width:560px) {
+        @media (max-width:620px) {
+            .grid {
+                gap: 3px
+            }
+
             .day {
-                min-height: 58px;
-                padding: 3px
+                min-height: 66px;
+                padding: 4px
             }
 
             .day.conf,
             .day.warn,
             .day.rest-warn {
-                padding: 2px
+                padding: 3px
             }
 
             .pill {
-                font-size: 9px;
+                font-size: 8.5px;
                 padding: 0 3px
             }
 
-            .only-desk {
+            .only-desk,
+            .ptag {
                 display: none
             }
 
@@ -415,9 +818,13 @@
                 font-size: 9.5px
             }
 
+            .tag {
+                font-size: 10px
+            }
+
             .ev {
                 font-size: 0;
-                height: 5px;
+                height: 4px;
                 width: 100%;
                 background: var(--muted);
                 border-radius: 3px
@@ -430,80 +837,15 @@
             .ev.warn {
                 background: var(--warn)
             }
-
-            .tag {
-                font-size: 10px
-            }
         }
 
-        ul {
-            list-style: none;
-            margin: 0;
-            padding: 0;
+        /* Painel Lateral Direito */
+        .day-head {
             display: flex;
-            flex-direction: column;
-            gap: 6px
-        }
-
-        li {
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            padding: 7px 9px;
-            overflow-wrap: anywhere
-        }
-
-        li.bad {
-            background: var(--bad-bg);
-            border-color: var(--bad)
-        }
-
-        li.warn {
-            background: var(--warn-bg);
-            border-color: var(--warn)
-        }
-
-        .stats .warn b {
-            color: var(--warn)
-        }
-
-        .stats .rest b {
-            color: var(--rest)
-        }
-
-        .stats .hol b {
-            color: var(--hol)
-        }
-
-        li.item {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            align-items: center
-        }
-
-        li.item>button:not(.acao) {
-            flex: 1 1 220px;
-            min-width: 0;
-            width: auto
-        }
-
-        li button.acao {
-            width: auto;
-            flex: none;
-            border: 1px solid var(--line);
-            background: var(--surface);
-            border-radius: 8px;
-            padding: 4px 10px
-        }
-
-        .week label {
-            display: inline-flex;
+            justify-content: space-between;
             align-items: center;
-            gap: 4px;
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            padding: 4px 8px;
-            cursor: pointer
+            gap: 8px;
+            flex-wrap: wrap
         }
 
         .two {
@@ -515,7 +857,7 @@
         .two label {
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 3px;
             font-size: 12px;
             color: var(--muted);
             min-width: 0
@@ -526,97 +868,10 @@
             font-size: 14px
         }
 
-        details summary {
-            cursor: pointer;
-            font-weight: 600
-        }
-
-        ol {
-            margin: 8px 0 0;
-            padding-left: 20px
-        }
-
-        #status {
-            font-size: 13px
-        }
-
-        body {
-            margin: 0
-        }
-
-        [hidden] {
-            display: none !important
-        }
-
-        input[type=text],
-        textarea {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            padding: 6px 8px;
-            width: 100%;
-            min-width: 0;
-            font: inherit;
-            color: inherit
-        }
-
-        textarea.code {
-            font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            background: var(--bg);
-            resize: vertical
-        }
-
-        .head-right {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 4px
-        }
-
-        @media (max-width:640px) {
-            .head-right {
-                align-items: flex-start
-            }
-        }
-
-        .nexus-bar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-            font-size: 12.5px
-        }
-
-        .nexus-dot {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--line);
-            margin-right: 5px;
-            vertical-align: middle
-        }
-
-        .nexus-dot.ok {
-            background: var(--off)
-        }
-
-        button.discreet {
-            font-size: 12px;
-            padding: 3px 9px;
-            color: var(--muted);
-            background: transparent
-        }
-
-        button.discreet:hover {
-            color: var(--ink);
-            background: var(--surface)
-        }
-
         .day-meta {
             display: flex;
             flex-direction: column;
-            gap: 6px
+            gap: 7px
         }
 
         .chk {
@@ -633,7 +888,7 @@
             border: 1px solid var(--rest);
             background: var(--rest-bg);
             border-radius: 8px;
-            padding: 7px 9px;
+            padding: 8px 10px;
             font-size: 12.5px
         }
 
@@ -641,14 +896,15 @@
             color: var(--rest)
         }
 
+        /* Radar de Trocas + Copiar Pedido */
         .swap-box {
             border: 1px solid var(--line);
-            background: var(--bg);
-            border-radius: 8px;
-            padding: 8px 10px;
+            background: var(--surface-2);
+            border-radius: 9px;
+            padding: 9px 11px;
             display: flex;
             flex-direction: column;
-            gap: 6px
+            gap: 7px
         }
 
         .swap-title {
@@ -657,40 +913,218 @@
             color: var(--muted)
         }
 
-        .chips {
+        .swap-list {
             display: flex;
-            flex-wrap: wrap;
+            flex-direction: column;
             gap: 5px
         }
 
-        .chip {
-            font-size: 12px;
-            font-weight: 600;
-            background: var(--off-bg);
-            color: var(--off);
-            border: 1px solid var(--off);
-            border-radius: 999px;
-            padding: 2px 9px
+        .swap-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            padding: 5px 8px
         }
 
+        .swap-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--off);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap
+        }
+
+        .swap-btn.copied {
+            background: var(--off);
+            border-color: var(--off);
+            color: var(--on-accent);
+            font-weight: 600
+        }
+
+        /* Listas de Eventos e Conflitos */
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+        li {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 8px 10px;
+            overflow-wrap: anywhere;
+            font-size: 13px
+        }
+
+        li.bad {
+            background: var(--bad-bg);
+            border-color: var(--bad)
+        }
+
+        li.warn {
+            background: var(--warn-bg);
+            border-color: var(--warn)
+        }
+
+        li.rest {
+            background: var(--rest-bg);
+            border-color: var(--rest)
+        }
+
+        li.item {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            padding: 6px
+        }
+
+        li.item>button:not(.acao) {
+            flex: 1 1 190px;
+            min-width: 0;
+            width: auto;
+            text-align: left;
+            background: transparent;
+            border-color: transparent;
+            padding: 4px 6px;
+            font-size: 12.5px
+        }
+
+        li.item>button:not(.acao):hover {
+            background: var(--surface);
+            border-color: var(--line)
+        }
+
+        li button.acao {
+            width: auto;
+            flex: none;
+            padding: 4px 9px;
+            font-size: 12px
+        }
+
+        .conf-scroll {
+            max-height: 360px;
+            overflow-y: auto
+        }
+
+        /* Modais (Ferramentas, QR Code, Confirmação Mobile) */
         dialog {
             background: var(--surface);
             color: var(--ink);
             border: 1px solid var(--line);
-            border-radius: 12px;
-            padding: 16px;
-            width: min(520px, calc(100vw - 32px));
-            box-shadow: 0 16px 40px rgba(0, 0, 0, .25)
+            border-radius: 14px;
+            padding: 0;
+            width: min(600px, calc(100vw - 28px));
+            max-height: calc(100vh - 36px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .3)
         }
 
         dialog::backdrop {
-            background: rgba(0, 0, 0, .45)
+            background: rgba(9, 14, 20, .55);
+            backdrop-filter: blur(2px)
         }
 
-        .dlg-body {
+        .dlg-wrap {
             display: flex;
             flex-direction: column;
-            gap: 10px
+            max-height: calc(100vh - 36px)
+        }
+
+        .dlg-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .dlg-tabs {
+            display: flex;
+            gap: 6px;
+            padding: 10px 18px;
+            background: var(--surface-2);
+            border-bottom: 1px solid var(--line);
+            overflow-x: auto
+        }
+
+        .tab-btn {
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+            white-space: nowrap
+        }
+
+        .dlg-content {
+            padding: 18px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px
+        }
+
+        .tool-block {
+            border: 1px solid var(--line);
+            background: var(--surface-2);
+            border-radius: 10px;
+            padding: 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px
+        }
+
+        .week label {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            border-radius: 8px;
+            padding: 5px 9px;
+            cursor: pointer;
+            font-size: 13px
+        }
+
+        ol {
+            margin: 4px 0 0;
+            padding-left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 13px
+        }
+
+        .qr-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 16px;
+            background: #ffffff;
+            color: #121d28;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            align-self: center
+        }
+
+        .qr-box svg {
+            width: 230px;
+            height: 230px;
+            max-width: 68vw;
+            max-height: 68vw;
+            display: block
         }
     </style>
 </head>
@@ -698,46 +1132,78 @@
 <body>
 
     <div class="wrap">
-        <header class="row head">
+        <header class="app-header">
             <div>
-                <h1>Minha escala</h1>
-                <p class="muted">Dias de trabalho cruzados com os compromissos da sua agenda</p>
-            </div>
-            <div class="head-right">
-                <div class="nexus-bar">
-                    <span id="nexusStatus" class="muted" role="status"><span class="nexus-dot"></span>Nexus: aguardando sincronização</span>
-                    <button id="importJsonBtn" class="discreet" type="button">Importar JSON</button>
+                <div class="brand-row">
+                    <h1>Minha escala</h1>
+                    <span class="v-badge">v2</span>
                 </div>
-                <p id="status" class="muted" role="status"></p>
+                <div class="meta-line">
+                    <span id="nexusStatus" class="muted" role="status"><span class="dot"></span>Nexus: aguardando sincronização</span>
+                    <span id="status" class="muted" role="status"></span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="quickGoogleBtn" class="soft" type="button"><span id="googleDot" class="dot"></span><span id="quickGoogleLbl">Google Agenda</span></button>
+                <button id="qrBtn" class="soft" type="button">QR Code p/ Celular</button>
+                <button id="toolsBtn" type="button">Ferramentas</button>
             </div>
         </header>
 
-        <div class="stats" id="stats"></div>
+        <section id="diffBanner" class="diff-banner" role="status" hidden>
+            <div class="diff-head">
+                <strong id="diffTitle">Alterações detectadas na escala</strong>
+                <button id="diffClose" class="sm" type="button" aria-label="Fechar aviso de alterações">Fechar</button>
+            </div>
+            <div id="diffList" class="diff-list"></div>
+        </section>
+
+        <section id="nowCard" class="now-card" aria-live="polite">
+            <div class="now-main">
+                <span id="nowTag" class="now-tag">Agora</span>
+                <span id="nowText" class="now-text">Calculando status da escala…</span>
+                <span id="nowSub" class="now-sub"></span>
+            </div>
+            <button id="nowJump" class="sm soft" type="button" hidden>Ver no calendário</button>
+        </section>
+
+        <div class="stats-grid" id="stats"></div>
 
         <div class="layout">
             <section class="panel">
                 <div class="row head">
                     <div class="row">
-                        <button id="prev" aria-label="Mês anterior">‹</button>
+                        <button id="prev" type="button" aria-label="Mês anterior">‹</button>
                         <h2 id="month"></h2>
-                        <button id="next" aria-label="Próximo mês">›</button>
-                        <button id="todayBtn">Hoje</button>
+                        <button id="next" type="button" aria-label="Próximo mês">›</button>
+                        <button id="todayBtn" type="button">Hoje</button>
                     </div>
-                    <button id="paint" aria-pressed="false" data-edit>Marcar tocando nos dias</button>
+                    <button id="paint" type="button" aria-pressed="false" data-edit>Marcar tocando nos dias</button>
                 </div>
-                <p class="muted" id="paintHint" hidden>Cada toque alterna o dia entre trabalho, folga e sem marcação. O
-                    horário usado é o do formulário “Preencher vários dias”.</p>
+                <p class="muted" id="paintHint" hidden>Cada toque alterna o dia entre trabalho, folga e sem marcação, usando o horário definido em Ferramentas → Preencher vários dias.</p>
+
+                <div class="legend" aria-label="Legenda de turnos">
+                    <span class="leg-item"><span class="leg-swatch" style="background:var(--sh-manha)"></span>Manhã (&lt;09h)</span>
+                    <span class="leg-item"><span class="leg-swatch" style="background:var(--sh-inter)"></span>Intermediário (09h–11h59)</span>
+                    <span class="leg-item"><span class="leg-swatch" style="background:var(--sh-noite)"></span>Tarde/Noite (≥12h)</span>
+                    <span class="leg-item"><span class="leg-swatch" style="background:var(--off)"></span>Folga</span>
+                    <span class="leg-item"><span class="leg-swatch" style="background:var(--hol-border)"></span>Feriado escalado</span>
+                </div>
+
                 <div class="grid" id="dows"></div>
                 <div class="grid" id="cal"></div>
             </section>
 
-            <div class="side">
+            <aside class="side">
                 <section class="panel">
-                    <h3 id="dayTitle"></h3>
+                    <div class="day-head">
+                        <h3 id="dayTitle"></h3>
+                        <span id="dayPeriodBadge" class="pill" hidden></span>
+                    </div>
                     <div class="row">
-                        <button id="setT" data-edit>Trabalho</button>
-                        <button id="setF" data-edit>Folga</button>
-                        <button id="setN" data-edit>Limpar</button>
+                        <button id="setT" type="button" data-edit>Trabalho</button>
+                        <button id="setF" type="button" data-edit>Folga</button>
+                        <button id="setN" type="button" data-edit>Limpar</button>
                     </div>
                     <div class="two" id="dayHours">
                         <label>Entrada<input type="time" id="dIni" data-edit></label>
@@ -751,86 +1217,155 @@
                     <div id="restAlert" class="alert-box" role="alert" hidden></div>
                     <div id="teamOff" class="swap-box" hidden>
                         <span class="swap-title">Colegas de folga neste dia</span>
-                        <div id="teamOffList" class="chips"></div>
+                        <div id="teamOffList" class="swap-list"></div>
                     </div>
                     <ul id="dayEvents"></ul>
                 </section>
 
                 <section class="panel">
-                    <h3>Preencher vários dias</h3>
-                    <p class="muted">Marque os dias da semana em que você trabalha. Os outros entram como folga.</p>
-                    <div class="row week" id="week"></div>
-                    <div class="two">
-                        <label>De<input type="date" id="from"></label>
-                        <label>Até<input type="date" id="to"></label>
-                        <label>Entrada<input type="time" id="ini" value="08:00"></label>
-                        <label>Saída<input type="time" id="fim" value="18:00"></label>
+                    <div class="day-head">
+                        <h3 id="confTitle">Conflitos e Alertas</h3>
+                        <span id="confBadge" class="pill" hidden></span>
                     </div>
-                    <button class="primary" id="fill" data-edit>Preencher período</button>
-                    <p class="muted" id="fillMsg" role="status"></p>
+                    <ul id="conflicts" class="conf-scroll"></ul>
+                    <p class="muted" style="font-size:12px">Inclui compromissos sobrepostos ao expediente, avisos próximos ao turno e intervalos de descanso menores que 11h.</p>
                 </section>
+            </aside>
+        </div>
+    </div>
 
-                <section class="panel">
-                    <h3>Google Agenda</h3>
-                    <p class="muted" id="agInfo" role="status">Ainda não sincronizado.</p>
-                    <button class="primary" id="login">Entrar com Google</button>
-                    <button id="logout" hidden>Desconectar</button>
-                    <details id="setup">
-                        <summary>Configurar o acesso (só uma vez)</summary>
+    <!-- Modal de Ferramentas e Configurações -->
+    <dialog id="toolsDlg" aria-labelledby="toolsDlgTitle">
+        <div class="dlg-wrap">
+            <div class="dlg-head">
+                <h3 id="toolsDlgTitle">Ferramentas e Configurações</h3>
+                <button id="toolsClose" class="sm" type="button">Fechar ✕</button>
+            </div>
+            <div class="dlg-tabs" role="tablist">
+                <button class="tab-btn" type="button" data-tab="tabFill" aria-pressed="true">Preencher período</button>
+                <button class="tab-btn" type="button" data-tab="tabPort" aria-pressed="false">Exportar e Importar</button>
+                <button class="tab-btn" type="button" data-tab="tabGoogle" aria-pressed="false">Google Agenda</button>
+            </div>
+            <div class="dlg-content">
+                <!-- Aba 1: Preencher vários dias -->
+                <div id="tabFill" class="dlg-pane">
+                    <div class="tool-block">
+                        <h3>Preencher vários dias</h3>
+                        <p class="muted">Marque os dias da semana em que você trabalha. Os demais entram automaticamente como folga no intervalo escolhido.</p>
+                        <div class="row week" id="week"></div>
+                        <div class="two">
+                            <label>De<input type="date" id="from"></label>
+                            <label>Até<input type="date" id="to"></label>
+                            <label>Entrada padrão<input type="time" id="ini" value="08:00"></label>
+                            <label>Saída padrão<input type="time" id="fim" value="18:00"></label>
+                        </div>
+                        <div class="row">
+                            <button class="primary" id="fill" type="button" data-edit>Preencher período</button>
+                            <span class="muted" id="fillMsg" role="status"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aba 2: Portabilidade e Importação Manual Nexus -->
+                <div id="tabPort" class="dlg-pane" hidden>
+                    <div class="tool-block">
+                        <h3>Calendário e Backup</h3>
+                        <p class="muted">Exporte os turnos e folgas do mês visível em formato iCalendar (.ics) ou salve/restaure um backup completo (.json).</p>
+                        <div class="row">
+                            <button id="exportIcs" class="primary" type="button" data-edit>Exportar .ics do mês</button>
+                            <button id="exportBackup" type="button" data-edit>Exportar Backup (.json)</button>
+                            <button id="restoreBackup" type="button" data-edit>Restaurar Backup</button>
+                            <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+                        </div>
+                        <p class="muted" id="portMsg" role="status"></p>
+                    </div>
+
+                    <div class="tool-block">
+                        <h3>Importar JSON do Nexus manualmente</h3>
+                        <p class="muted">Caso esteja em um navegador sem Tampermonkey, cole abaixo o JSON extraído do Nexus Agenda.</p>
+                        <textarea id="importJsonText" class="code" rows="6"
+                            placeholder='{"version":1,"syncedAt":1797345480000,"sourceMonth":"2026-12","user":"João Pedro","days":{...}}'></textarea>
+                        <div class="row head">
+                            <span id="importJsonMsg" class="muted" role="status"></span>
+                            <button id="importJsonApply" class="primary" type="button">Aplicar JSON</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aba 3: Google Agenda e Configuração OAuth -->
+                <div id="tabGoogle" class="dlg-pane" hidden>
+                    <div class="tool-block">
+                        <h3>Sincronização com Google Agenda</h3>
+                        <p class="muted" id="agInfo" role="status">Ainda não sincronizado.</p>
+                        <div class="row">
+                            <button class="primary" id="login" type="button">Entrar com Google</button>
+                            <button id="logout" type="button" hidden>Desconectar</button>
+                        </div>
+                        <p class="muted" style="font-size:12px">Sua senha é digitada somente na janela do Google. Este site recebe permissão apenas de leitura da agenda.</p>
+                    </div>
+
+                    <div class="tool-block">
+                        <h3>Configurar acesso (Google Cloud)</h3>
+                        <p class="muted" id="cidHint">Configure apenas uma vez caso o ID padrão da equipe não esteja definido no código.</p>
                         <ol>
-                            <li>Abra console.cloud.google.com e crie um projeto.</li>
-                            <li>Ative a “Google Calendar API”.</li>
-                            <li>Em Google Auth Platform, preencha o nome do app, escolha público Externo e adicione seu
-                                e-mail em Usuários de teste.</li>
-                            <li>Em Clientes, crie um cliente do tipo Aplicativo da Web.</li>
-                            <li>Em Origens JavaScript autorizadas, coloque <strong id="origin"></strong></li>
-                            <li>Copie o ID do cliente e cole abaixo.</li>
+                            <li>Abra <strong>console.cloud.google.com</strong> e crie um projeto.</li>
+                            <li>Ative a <strong>Google Calendar API</strong>.</li>
+                            <li>Em <em>Google Auth Platform</em>, configure público Externo e adicione seu e-mail em Usuários de teste.</li>
+                            <li>Em <em>Clientes</em>, crie um cliente do tipo <strong>Aplicativo da Web</strong>.</li>
+                            <li>Em <em>Origens JavaScript autorizadas</em>, adicione <strong id="origin"></strong></li>
+                            <li>Copie o ID do cliente OAuth e cole abaixo:</li>
                         </ol>
                         <input type="text" id="cid" placeholder="ID do cliente (…apps.googleusercontent.com)"
                             aria-label="ID do cliente Google" autocomplete="off">
-                    </details>
-                    <p class="muted">Sua senha é digitada somente na janela do Google. Este site recebe permissão apenas
-                        para ler a agenda.</p>
-                </section>
-
-                <section class="panel">
-                    <h3>Portabilidade e Backup</h3>
-                    <p class="muted">Exporte os turnos e folgas do mês visível para sua agenda ou salve um backup completo.</p>
-                    <div class="row">
-                        <button id="exportIcs" type="button" data-edit>Exportar .ics</button>
-                        <button id="exportBackup" type="button" data-edit>Exportar Backup</button>
-                        <button id="restoreBackup" type="button" data-edit>Restaurar Backup</button>
-                        <input type="file" id="restoreFile" accept=".json,application/json" hidden>
                     </div>
-                    <p class="muted" id="portMsg" role="status"></p>
-                </section>
+                </div>
             </div>
         </div>
+    </dialog>
 
-        <section class="panel">
-            <h3 id="confTitle">Conflitos do mês</h3>
-            <ul id="conflicts"></ul>
-            <p class="muted">Conflito é um compromisso dentro do horário de trabalho. Possível conflito é um compromisso
-                nas 2 horas antes da entrada ou que começa menos de 1 hora depois da saída. Eventos marcados como
-                “Livre” na agenda não contam.</p>
-        </section>
-    </div>
+    <!-- Modal QR Code PC -> Celular -->
+    <dialog id="qrDlg" aria-labelledby="qrDlgTitle">
+        <div class="dlg-wrap">
+            <div class="dlg-head">
+                <h3 id="qrDlgTitle">Enviar escala para o celular</h3>
+                <button id="qrClose" class="sm" type="button">Fechar ✕</button>
+            </div>
+            <div class="dlg-content">
+                <p class="muted" id="qrDesc">Aponte a câmera do celular para o QR Code abaixo para abrir e importar automaticamente o mês visível.</p>
+                <div id="qrFileWarn" class="alert-box" hidden>
+                    <strong>Atenção:</strong> você abriu o arquivo via <code>file://</code>. Informe abaixo a URL pública onde sua página está hospedada (GitHub Pages / Vercel) para gerar um QR Code acessível no celular.
+                </div>
+                <label class="muted" style="font-size:12px;display:flex;flex-direction:column;gap:4px">
+                    Endereço base da página
+                    <input type="text" id="qrBaseUrl" autocomplete="off">
+                </label>
+                <div id="qrBox" class="qr-box" aria-label="QR Code de sincronização"></div>
+                <div class="row" style="justify-content:space-between">
+                    <span id="qrMsg" class="muted" role="status" style="font-size:12.5px"></span>
+                    <button id="qrCopyLink" class="primary" type="button">Copiar link de sincronização</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
 
-    <dialog id="importDlg" aria-labelledby="importDlgTitle">
-        <div class="dlg-body">
-            <h3 id="importDlgTitle">Importar JSON do Nexus</h3>
-            <p class="muted">Cole abaixo o payload JSON extraído do Nexus Agenda para atualizar a escala manualmente.</p>
-            <textarea id="importJsonText" class="code" rows="9"
-                placeholder='{"version":1,"syncedAt":1797345480000,"sourceMonth":"2026-12","user":"João Pedro","days":{...}}'></textarea>
-            <p id="importJsonMsg" class="muted" role="status"></p>
-            <div class="row" style="justify-content:flex-end">
-                <button id="importJsonCancel" type="button">Cancelar</button>
-                <button id="importJsonApply" class="primary" type="button">Aplicar escala</button>
+    <!-- Modal de Confirmação ao abrir #import=... no celular -->
+    <dialog id="hashImportDlg" aria-labelledby="hashImportTitle">
+        <div class="dlg-wrap">
+            <div class="dlg-head">
+                <h3 id="hashImportTitle">Importar escala recebida</h3>
+            </div>
+            <div class="dlg-content">
+                <p id="hashImportDesc"></p>
+                <div class="row" style="justify-content:flex-end">
+                    <button id="hashImportCancel" type="button">Cancelar</button>
+                    <button id="hashImportConfirm" class="primary" type="button">Aplicar neste dispositivo</button>
+                </div>
             </div>
         </div>
     </dialog>
 
     <script src="https://accounts.google.com/gsi/client" async></script>
+    <script id="qrLib" src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
     <script>
         const DEFAULT_GOOGLE_CLIENT_ID = '';
 
@@ -839,6 +1374,7 @@
             const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
             const SEM = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
             const pad = n => String(n).padStart(2, '0');
+            const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
             const key = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
             const mkey = d => key(d).slice(0, 7);
             const parse = s => {const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d)};
@@ -851,15 +1387,35 @@
             let view = new Date(now.getFullYear(), now.getMonth(), 1), sel = key(now), painting = false, ready = false;
             let docs = {};           // id -> corpo: escala-AAAA-MM, nexus, ignorados
             let events = [];         // compromissos vindos do Google
+            let diffTimer = null, nowJumpKey = null;
             const LS = 'minha-escala-v1';
             const MIN_REST = 11 * 60; // 11 horas em minutos
 
-            /* ---------- armazenamento ---------- */
-            const read = (k, d) => {try {return JSON.parse(localStorage.getItem(k)) ?? d} catch (e) {return d} };
-            const write = (k, v) => {try {localStorage.setItem(k, JSON.stringify(v)); return true} catch (e) {return false} };
-            function save() {$('status').textContent = write(LS, docs) ? 'Escala salva neste navegador' : 'Este navegador não permitiu salvar.'}
+            /* ---------- armazenamento & área de transferência ---------- */
+            const read = (k, d) => {try {return JSON.parse(localStorage.getItem(k)) ?? d} catch (e) {return d}};
+            const write = (k, v) => {try {localStorage.setItem(k, JSON.stringify(v)); return true} catch (e) {return false}};
+            function save(customMsg) {
+                const ok = write(LS, docs);
+                $('status').textContent = ok ? (customMsg || 'Escala salva') : 'Este navegador não permitiu salvar.';
+                return ok;
+            }
+            async function copyText(text) {
+                if (navigator.clipboard?.writeText) {
+                    try {await navigator.clipboard.writeText(text); return true} catch (e) { }
+                }
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.append(ta);
+                ta.select();
+                let ok = false;
+                try {ok = document.execCommand('copy')} catch (e) { }
+                ta.remove();
+                return ok;
+            }
 
-            /* ---------- escala e métricas ---------- */
+            /* ---------- escala, faixas de turno e métricas ---------- */
             const dayInfo = k => docs['escala-' + k.slice(0, 7)]?.dias?.[k.slice(8)] || null;
             function cleanDay(raw) {
                 if (!raw || typeof raw !== 'object') return null;
@@ -884,7 +1440,8 @@
                 const doc = docs[id] ? {dias: {...docs[id].dias}} : {dias: {}};
                 const clean = cleanDay(info);
                 if (clean) doc.dias[k.slice(8)] = clean; else delete doc.dias[k.slice(8)];
-                docs[id] = doc; return id;
+                docs[id] = doc;
+                return id;
             }
             const formHours = () => ({ini: $('ini').value || '08:00', fim: $('fim').value || '18:00'});
             function mark(k, t) {
@@ -900,7 +1457,15 @@
                 }
                 putDay(k, next); save(); render();
             }
+
             const toMin = t => {const [h, m] = String(t || '00:00').split(':').map(Number); return (h || 0) * 60 + (m || 0)};
+            function shiftPeriod(info) {
+                if (info?.t !== 'T' || !info.ini) return null;
+                const m = toMin(info.ini);
+                if (m < 9 * 60) return {key: 'manha', cls: 'p-manha', label: 'Manhã', short: 'Manhã'};
+                if (m < 12 * 60) return {key: 'inter', cls: 'p-inter', label: 'Intermediário', short: 'Interm.'};
+                return {key: 'noite', cls: 'p-noite', label: 'Tarde/Noite', short: 'Tarde/Noite'};
+            }
             function shiftMins(info) {
                 if (info?.t !== 'T' || !info.ini || !info.fim) return 0;
                 let mins = toMin(info.fim) - toMin(info.ini);
@@ -911,6 +1476,11 @@
                 const m = Math.max(0, Math.round(mins));
                 const h = Math.floor(m / 60), r = m % 60;
                 return r ? h + 'h' + pad(r) : h + 'h';
+            }
+            function fmtWait(ms) {
+                const mins = Math.max(1, Math.round(ms / 60000));
+                const h = Math.floor(mins / 60), r = mins % 60;
+                return h > 0 ? (r ? h + 'h' + pad(r) : h + 'h') : r + 'min';
             }
             function restCheck(k) {
                 const cur = dayInfo(k);
@@ -928,16 +1498,104 @@
             function shift(k, info) {
                 const at = t => {const [h, m] = t.split(':').map(Number); const d = parse(k); d.setHours(h, m, 0, 0); return d.getTime()};
                 let a = at(info.ini), b = at(info.fim);
-                if (b <= a) {const d = new Date(b); d.setDate(d.getDate() + 1); b = d.getTime()}  // turno que vira a noite
+                if (b <= a) {const d = new Date(b); d.setDate(d.getDate() + 1); b = d.getTime()}
                 return [a, b];
             }
 
-            /* ---------- sincronização Nexus ---------- */
+            /* ---------- card contextual "Agora / Próximo Turno" ---------- */
+            function jumpToDate(dk) {
+                if (!dk) return;
+                const d = parse(dk);
+                view = new Date(d.getFullYear(), d.getMonth(), 1);
+                sel = dk;
+                render();
+            }
+            function renderNowCard() {
+                const curNow = new Date(), nowMs = curNow.getTime();
+                const todayK = key(curNow), yestK = key(addDays(curNow, -1));
+                const card = $('nowCard'), tag = $('nowTag'), txt = $('nowText'), sub = $('nowSub'), btn = $('nowJump');
+
+                let active = null;
+                [yestK, todayK].forEach(dk => {
+                    const inf = dayInfo(dk);
+                    if (inf?.t === 'T') {
+                        const [a, b] = shift(dk, inf);
+                        if (nowMs >= a && nowMs < b) active = {dk, inf, a, b};
+                    }
+                });
+
+                if (active) {
+                    card.className = 'now-card active';
+                    tag.textContent = 'Em plantão';
+                    txt.textContent = 'Em plantão agora (' + active.inf.ini.slice(0, 5) + '–' + active.inf.fim.slice(0, 5) + ')';
+                    sub.textContent = (active.inf.label ? active.inf.label + ' · ' : '') + 'encerra em ' + fmtWait(active.b - nowMs);
+                    nowJumpKey = active.dk;
+                    btn.hidden = false;
+                    return;
+                }
+
+                const tInf = dayInfo(todayK);
+                if (tInf?.t === 'T') {
+                    const [a] = shift(todayK, tInf);
+                    if (nowMs < a) {
+                        card.className = 'now-card';
+                        tag.textContent = 'Hoje';
+                        txt.textContent = 'Próximo turno hoje às ' + tInf.ini.slice(0, 5) + ' (' + tInf.ini.slice(0, 5) + '–' + tInf.fim.slice(0, 5) + ')';
+                        sub.textContent = (tInf.label ? tInf.label + ' · ' : '') + 'começa em ' + fmtWait(a - nowMs);
+                        nowJumpKey = todayK;
+                        btn.hidden = false;
+                        return;
+                    }
+                }
+
+                let nextShift = null;
+                for (let i = 1; i <= 120; i++) {
+                    const nd = addDays(curNow, i), nk = key(nd), nInf = dayInfo(nk);
+                    if (nInf?.t === 'T') {nextShift = {nd, nk, nInf, offset: i}; break}
+                }
+                const nextFmt = nextShift
+                    ? 'Próximo turno: '
+                        + (nextShift.offset === 1 ? 'amanhã (' + SEM[nextShift.nd.getDay()] + ' ' + pad(nextShift.nd.getDate()) + '/' + pad(nextShift.nd.getMonth() + 1) + ')' : SEM[nextShift.nd.getDay()] + ' ' + pad(nextShift.nd.getDate()) + '/' + pad(nextShift.nd.getMonth() + 1))
+                        + ' às ' + nextShift.nInf.ini.slice(0, 5)
+                    : '';
+
+                if (tInf?.t === 'F') {
+                    card.className = 'now-card off';
+                    tag.textContent = 'Folga';
+                    txt.textContent = 'Em folga hoje' + (nextFmt ? ' · ' + nextFmt : '');
+                    sub.textContent = tInf.label || (nextShift ? '' : 'Nenhum próximo turno cadastrado');
+                    nowJumpKey = nextShift ? nextShift.nk : todayK;
+                    btn.hidden = false;
+                } else if (tInf?.t === 'T') {
+                    card.className = 'now-card';
+                    tag.textContent = 'Concluído';
+                    txt.textContent = 'Plantão de hoje encerrado (' + tInf.ini.slice(0, 5) + '–' + tInf.fim.slice(0, 5) + ')' + (nextFmt ? ' · ' + nextFmt : '');
+                    sub.textContent = '';
+                    nowJumpKey = nextShift ? nextShift.nk : todayK;
+                    btn.hidden = false;
+                } else if (nextShift) {
+                    card.className = 'now-card';
+                    tag.textContent = 'Próximo';
+                    txt.textContent = 'Hoje sem turno marcado · ' + nextFmt;
+                    sub.textContent = nextShift.nInf.ini.slice(0, 5) + '–' + nextShift.nInf.fim.slice(0, 5);
+                    nowJumpKey = nextShift.nk;
+                    btn.hidden = false;
+                } else {
+                    card.className = 'now-card';
+                    tag.textContent = 'Escala';
+                    txt.textContent = 'Nenhum turno futuro cadastrado';
+                    sub.textContent = 'Sincronize com o Nexus Agenda ou preencha sua escala em Ferramentas.';
+                    nowJumpKey = null;
+                    btn.hidden = true;
+                }
+            }
+            $('nowJump').onclick = () => jumpToDate(nowJumpKey);
+
+            /* ---------- sincronização Nexus + Diff temporário ---------- */
             function renderNexusStatus() {
                 const box = $('nexusStatus'); box.textContent = '';
                 const nx = docs.nexus;
-                const dot = el('span', 'nexus-dot' + (nx?.syncedAt ? ' ok' : ''));
-                box.append(dot);
+                box.append(el('span', 'dot' + (nx?.syncedAt ? ' ok' : '')));
                 if (nx?.syncedAt) {
                     const parts = ['Nexus'];
                     if (nx.user) parts.push(nx.user);
@@ -947,6 +1605,51 @@
                     box.append(document.createTextNode('Nexus: aguardando sincronização'));
                 }
             }
+
+            const daySig = d => !d?.t ? '' : (d.t === 'T' ? 'T:' + d.ini.slice(0, 5) + '-' + d.fim.slice(0, 5) : 'F') + (d.isHoliday ? ':H' : '');
+            const dayShort = d => !d?.t ? 'Sem marcação' : (d.t === 'T' ? d.ini.slice(0, 5) + '–' + d.fim.slice(0, 5) : 'Folga') + (d.isHoliday ? ' (Feriado)' : '');
+
+            function showDiffBanner(diffs, showUnchanged) {
+                const banner = $('diffBanner'), title = $('diffTitle'), list = $('diffList');
+                clearTimeout(diffTimer);
+                list.textContent = '';
+                if (!diffs.length) {
+                    if (!showUnchanged) {banner.hidden = true; return}
+                    title.textContent = 'Sincronizado com o Nexus · Nenhuma mudança de turno ou folga desde a última leitura.';
+                    banner.hidden = false;
+                    diffTimer = setTimeout(() => {banner.hidden = true}, 7000);
+                    return;
+                }
+                title.textContent = diffs.length === 1
+                    ? 'Sincronização Nexus: 1 data mudou de turno/folga'
+                    : 'Sincronização Nexus: ' + diffs.length + ' datas mudaram de turno/folga';
+
+                const renderChips = limit => {
+                    list.textContent = '';
+                    diffs.slice(0, limit).forEach(ch => {
+                        const d = parse(ch.k);
+                        const lbl = SEM[d.getDay()] + ' ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + ': ' + ch.from + ' → ' + ch.to;
+                        const chip = el('button', 'diff-chip', lbl);
+                        chip.type = 'button';
+                        chip.onclick = () => jumpToDate(ch.k);
+                        list.append(chip);
+                    });
+                    if (diffs.length > limit) {
+                        const more = el('button', 'diff-chip', 'Ver todas (+' + (diffs.length - limit) + ')');
+                        more.type = 'button';
+                        more.style.fontWeight = '600';
+                        more.onclick = () => renderChips(diffs.length);
+                        list.append(more);
+                    }
+                };
+                renderChips(10);
+                banner.hidden = false;
+                const scheduleHide = () => {clearTimeout(diffTimer); diffTimer = setTimeout(() => {banner.hidden = true}, 22000)};
+                scheduleHide();
+                banner.onmouseenter = () => clearTimeout(diffTimer);
+                banner.onmouseleave = scheduleHide;
+            }
+            $('diffClose').onclick = () => {clearTimeout(diffTimer); $('diffBanner').hidden = true};
 
             function applyNexusPayload(raw, opts = {}) {
                 const p = typeof raw === 'string' ? JSON.parse(raw) : raw;
@@ -963,8 +1666,18 @@
                     return {ok: false, reason: 'stale', prevTs};
                 }
 
-                const entries = Object.entries(p.days).filter(([dk]) => /^\d{4}-\d{2}-\d{2}$/.test(dk));
-                entries.forEach(([dk, val]) => putDay(dk, val));
+                const entries = Object.entries(p.days)
+                    .filter(([dk]) => /^\d{4}-\d{2}-\d{2}$/.test(dk))
+                    .sort(([a], [b]) => a.localeCompare(b));
+
+                const diffs = [];
+                entries.forEach(([dk, val]) => {
+                    const before = dayInfo(dk), after = cleanDay(val);
+                    if (daySig(before) !== daySig(after)) {
+                        diffs.push({k: dk, from: dayShort(before), to: dayShort(after)});
+                    }
+                    putDay(dk, val);
+                });
 
                 const srcMonth = typeof p.sourceMonth === 'string' && /^\d{4}-\d{2}$/.test(p.sourceMonth)
                     ? p.sourceMonth
@@ -977,32 +1690,34 @@
                     user: typeof p.user === 'string' ? p.user.trim() : ''
                 };
                 write(LS, docs);
+
                 if (opts.manual && srcMonth) {
                     const [sy, sm] = srcMonth.split('-').map(Number);
                     view = new Date(sy, sm - 1, 1);
                     sel = entries[0]?.[0] || (srcMonth + '-01');
                 }
+                if (!opts.silentDiff) showDiffBanner(diffs, !opts.manual);
                 if (ready) render(); else renderNexusStatus();
-                return {ok: true, updated: entries.length, sourceMonth: srcMonth};
+                return {ok: true, updated: entries.length, diffs, sourceMonth: srcMonth};
             }
 
             window.addEventListener('nexus-escala-sync', e => {
                 try {
                     const res = applyNexusPayload(e?.detail, {manual: false});
-                    if (res.ok) $('status').textContent = 'Sincronizado com Nexus (' + res.updated + ' dia(s) atualizados).';
+                    if (res.ok) $('status').textContent = 'Sincronizado (' + res.updated + ' dia(s))';
                 } catch (err) {
                     console.warn('[Minha escala] Falha ao processar nexus-escala-sync:', err);
                 }
             });
 
-            /* ---------- cruzamento ---------- */
+            /* ---------- cruzamento com Google Agenda ---------- */
             const monthEvents = () => events;
             function touches(e, k) {
                 if (e.a) return e.d1 <= k && k < e.d2;
                 const a = parse(k).getTime(), b = addDays(parse(k), 1).getTime();
                 return e.s < b && (e.e > a || e.s >= a);
             }
-            const ANTES = 2 * 36e5, DEPOIS = 36e5;  // margem antes da entrada e depois da saída
+            const ANTES = 2 * 36e5, DEPOIS = 36e5;
             function level(e, a, b) {
                 if (e.f) return '';
                 if (e.a) return 'bad';
@@ -1017,53 +1732,69 @@
                 if (info?.t === 'T') {
                     const [a, b] = shift(k, info);
                     list.forEach(e => e.nivel = level(e, a, b));
-                    [-1, 1].forEach(lado => { // a margem ou o turno podem passar da meia-noite
+                    [-1, 1].forEach(lado => {
+                        const nk = key(addDays(parse(k), lado));
                         monthEvents().forEach(e => {
-                            if (e.a || list.some(x => x.id === e.id)) return;
+                            if (e.a || list.some(x => x.id === e.id) || !touches(e, nk)) return;
                             const nivel = level(e, a, b);
                             if (nivel) list.push({...e, nivel, outro: lado < 0 ? ' (dia anterior)' : ' (dia seguinte)'});
                         });
                     });
                     list.forEach(e => {if (e.nivel === 'warn') e.motivo = e.s < a ? 'perto da entrada' : 'logo após a saída'});
                 }
-                list.forEach(e => {if (e.nivel && docs.ignorados?.[e.id]) {e.nivel = ''; e.ign = 1} });
+                list.forEach(e => {if (e.nivel && docs.ignorados?.[e.id]) {e.nivel = ''; e.ign = 1}});
                 return list.sort((x, y) => (y.a ? 1 : 0) - (x.a ? 1 : 0) || (x.s || 0) - (y.s || 0));
             }
             const when = e => e.a ? 'Dia inteiro' : hm(e.s) + '–' + hm(e.e) + (e.outro || '');
 
-            /* ---------- tela ---------- */
+            /* ---------- renderização principal ---------- */
             function render() {
                 renderNexusStatus();
+                renderNowCard();
+
                 const y = view.getFullYear(), m = view.getMonth();
-                $('month').textContent = MESES[m][0].toUpperCase() + MESES[m].slice(1) + ' ' + y;
+                $('month').textContent = cap(MESES[m]) + ' ' + y;
                 const cal = $('cal'); cal.textContent = '';
                 const start = addDays(view, -view.getDay());
                 const total = Math.ceil((view.getDay() + new Date(y, m + 1, 0).getDate()) / 7) * 7;
-                const count = {T: 0, F: 0, mins: 0, holWork: 0, rest: 0, bad: 0, warn: 0, off: 0};
-                const conflicts = [];
+                const count = {T: 0, F: 0, mins: 0, manha: 0, inter: 0, noite: 0, wkndWork: 0, holWork: 0, specialWork: 0, rest: 0, bad: 0, warn: 0, off: 0};
+                const monthAlerts = [];
 
                 for (let i = 0; i < total; i++) {
-                    const d = addDays(start, i), k = key(d), info = dayInfo(k), evs = eventsOf(k), inside = d.getMonth() === m;
+                    const d = addDays(start, i), k = key(d), dow = d.getDay(), isWknd = dow === 0 || dow === 6;
+                    const info = dayInfo(k), evs = eventsOf(k), inside = d.getMonth() === m;
                     const bad = evs.filter(e => e.nivel === 'bad'), warn = evs.filter(e => e.nivel === 'warn');
                     const rest = restCheck(k);
                     const isHol = Boolean(info?.isHoliday);
+                    const per = shiftPeriod(info);
 
                     if (inside) {
                         if (info?.t === 'T') {
                             count.T++;
                             count.mins += shiftMins(info);
+                            if (per) count[per.key]++;
+                            if (isWknd) count.wkndWork++;
                             if (isHol) count.holWork++;
+                            if (isWknd || isHol) count.specialWork++;
                         } else if (info?.t === 'F') {
                             count.F++;
                             count.off += evs.length;
                         }
-                        if (rest) count.rest++;
-                        [...bad, ...warn].forEach(e => {count[e.nivel]++; conflicts.push({k, e, info})});
+                        if (rest) {
+                            count.rest++;
+                            monthAlerts.push({type: 'rest', k, rest, info});
+                        }
+                        [...bad, ...warn].forEach(e => {
+                            count[e.nivel]++;
+                            monthAlerts.push({type: 'ev', k, e, info});
+                        });
                     }
 
                     const borderCls = bad.length ? ' conf' : rest ? ' rest-warn' : warn.length ? ' warn' : '';
                     const cls = 'day'
+                        + (isWknd ? ' wknd' : '')
                         + (info?.t ? ' ' + info.t : '')
+                        + (per ? ' ' + per.cls : '')
                         + (isHol ? ' holiday' : '')
                         + (inside ? '' : ' out')
                         + borderCls
@@ -1073,7 +1804,7 @@
                     b.type = 'button';
 
                     const num = el('span', 'num');
-                    num.append(el('span', k === key(now) ? 'today' : '', d.getDate()));
+                    num.append(el('span', k === key(new Date()) ? 'today' : '', d.getDate()));
                     if (isHol || rest) {
                         const badges = el('span', 'badges');
                         if (rest) {
@@ -1092,10 +1823,14 @@
                     }
                     b.append(num);
 
-                    const tagText = info?.t === 'T'
-                        ? info.ini.slice(0, 5) + '–' + info.fim.slice(0, 5)
-                        : info?.t === 'F' ? 'Folga' : '';
-                    b.append(el('span', 'tag', tagText));
+                    if (info?.t === 'T') {
+                        const sline = el('span', 'shift-line');
+                        sline.append(el('span', 'tag', info.ini.slice(0, 5) + '–' + info.fim.slice(0, 5)));
+                        if (per && !isHol) sline.append(el('span', 'ptag', per.short));
+                        b.append(sline);
+                    } else if (info?.t === 'F') {
+                        b.append(el('span', 'tag', 'Folga'));
+                    }
 
                     if (info?.label || isHol) {
                         const lbl = info?.label || (info?.t === 'T' ? 'Feriado escalado' : 'Feriado');
@@ -1106,11 +1841,11 @@
                     [...evs].sort((x, y) => rank[x.nivel] - rank[y.nivel]).slice(0, 2).forEach(e => b.append(el('span', 'ev ' + e.nivel, e.t)));
                     if (evs.length > 2) b.append(el('span', 'tag muted', '+' + (evs.length - 2)));
 
-                    const ariaState = info?.t === 'T' ? 'trabalho' : info?.t === 'F' ? 'folga' : 'sem marcação';
+                    const ariaState = info?.t === 'T' ? ('trabalho ' + (per ? per.label : '')) : info?.t === 'F' ? 'folga' : 'sem marcação';
                     b.setAttribute('aria-label',
                         d.getDate() + ' de ' + MESES[d.getMonth()] + ', ' + ariaState
                         + (isHol ? ', feriado' + (info?.label ? ' (' + info.label + ')' : '') : '')
-                        + (rest ? ', alerta de descanso interjornada menor que 11 horas' : '')
+                        + (rest ? ', alerta de descanso menor que 11 horas' : '')
                         + ', ' + evs.length + ' compromisso(s)'
                         + (bad.length ? ', com conflito' : warn.length ? ', com possível conflito' : '')
                     );
@@ -1124,29 +1859,67 @@
                     cal.append(b);
                 }
 
+                /* Cards de métricas (#stats) */
                 const st = $('stats'); st.textContent = '';
-                const pl = (n, um, mais) => n === 1 ? um : mais;
-                const statItems = [
-                    [count.T, pl(count.T, 'dia de trabalho', 'dias de trabalho')],
-                    [fmtHours(count.mins), 'trabalhadas no mês'],
-                    [count.F, pl(count.F, 'folga', 'folgas')]
+                const totalAlerts = count.bad + count.rest + count.warn;
+                const alertParts = [];
+                if (count.bad) alertParts.push(count.bad + (count.bad === 1 ? ' conflito' : ' conflitos'));
+                if (count.rest) alertParts.push(count.rest + ' <11h');
+                if (count.warn) alertParts.push(count.warn + (count.warn === 1 ? ' aviso' : ' avisos'));
+
+                const cards = [
+                    {
+                        cls: 'work',
+                        lbl: 'Dias de Trabalho',
+                        val: count.T,
+                        sub: count.T ? (count.manha + ' manhã · ' + count.inter + ' interm. · ' + count.noite + ' noite') : 'nenhum turno marcado'
+                    },
+                    {
+                        cls: '',
+                        lbl: 'Total de Horas',
+                        val: fmtHours(count.mins),
+                        sub: count.T ? ('média de ' + fmtHours(Math.round(count.mins / count.T)) + ' por turno') : 'carga horária mensal'
+                    },
+                    {
+                        cls: 'off',
+                        lbl: 'Folgas',
+                        val: count.F,
+                        sub: count.off ? (count.off + (count.off === 1 ? ' evento em folga' : ' eventos em folgas')) : 'dias livres no mês'
+                    },
+                    {
+                        cls: count.holWork ? 'hol' : '',
+                        lbl: 'Fins de Semana / Feriados',
+                        val: count.specialWork,
+                        sub: count.wkndWork + ' sáb/dom · ' + count.holWork + (count.holWork === 1 ? ' feriado' : ' feriados')
+                    },
+                    {
+                        cls: (count.bad || count.rest) ? 'bad' : (count.warn ? 'warn' : ''),
+                        lbl: 'Conflitos',
+                        val: totalAlerts,
+                        sub: totalAlerts ? alertParts.join(' · ') : (!lastSync ? 'agenda Google desconectada' : 'nenhum conflito ou alerta')
+                    }
                 ];
-                if (count.holWork > 0) statItems.push([count.holWork, pl(count.holWork, 'feriado escalado', 'feriados escalados'), 'hol']);
-                if (count.rest > 0) statItems.push([count.rest, pl(count.rest, 'interjornada < 11h', 'interjornadas < 11h'), 'rest']);
-                statItems.push(
-                    [count.bad, pl(count.bad, 'conflito', 'conflitos'), 'bad'],
-                    [count.warn, pl(count.warn, 'possível conflito', 'possíveis conflitos'), 'warn'],
-                    [count.off, pl(count.off, 'compromisso em folga', 'compromissos em folgas')]
-                );
-                statItems.forEach(([n, l, c]) => {
-                    const active = typeof n === 'number' ? n > 0 : true;
-                    const s = el('span', c && active ? c : '');
-                    s.append(el('b', '', n), document.createTextNode(l));
-                    st.append(s);
+                cards.forEach(c => {
+                    const card = el('div', 'stat-card' + (c.cls ? ' ' + c.cls : ''));
+                    card.append(el('span', 'stat-lbl', c.lbl), el('strong', 'stat-val', c.val), el('span', 'stat-sub', c.sub));
+                    st.append(card);
                 });
 
-                const sd = parse(sel), info = dayInfo(sel), selRest = restCheck(sel);
+                /* Painel 1: Detalhes do Dia Selecionado */
+                const sd = parse(sel), info = dayInfo(sel), selRest = restCheck(sel), selPer = shiftPeriod(info);
                 $('dayTitle').textContent = SEM[sd.getDay()] + ', ' + sd.getDate() + ' de ' + MESES[sd.getMonth()];
+
+                const pBadge = $('dayPeriodBadge');
+                if (info?.t === 'T' && info?.isHoliday) {
+                    pBadge.hidden = false; pBadge.className = 'pill hol'; pBadge.textContent = 'Feriado Escalado';
+                } else if (selPer) {
+                    pBadge.hidden = false; pBadge.className = 'pill ' + selPer.cls; pBadge.textContent = selPer.label;
+                } else if (info?.t === 'F') {
+                    pBadge.hidden = false; pBadge.className = 'pill ' + (info.isHoliday ? 'hol' : 'off'); pBadge.textContent = info.isHoliday ? 'Folga · Feriado' : 'Folga';
+                } else {
+                    pBadge.hidden = true;
+                }
+
                 $('setT').setAttribute('aria-pressed', info?.t === 'T');
                 $('setF').setAttribute('aria-pressed', info?.t === 'F');
                 $('dayHours').hidden = info?.t !== 'T';
@@ -1163,16 +1936,38 @@
                     const msg = selRest.restMins <= 0
                         ? ' Turno sobreposto ao expediente do dia anterior (saída às ' + selRest.prevFim + ', entrada às ' + selRest.curIni + ').'
                         : ' Apenas ' + fmtHours(selRest.restMins) + ' de descanso desde a saída às ' + selRest.prevFim + ' do dia anterior (mínimo de 11h).';
-                    ra.append(el('strong', '', 'Alerta de interjornada:'), document.createTextNode(msg));
+                    ra.append(el('strong', '', 'Interjornada < 11h:'), document.createTextNode(msg));
                 } else {
                     ra.hidden = true;
                 }
 
+                /* Assistente rápido de troca ("Colegas de folga neste dia" + "Copiar pedido") */
                 const teamBox = $('teamOff'), teamList = $('teamOffList');
                 teamList.textContent = '';
                 if (info?.folgasEquipe?.length) {
                     teamBox.hidden = false;
-                    info.folgasEquipe.forEach(nome => teamList.append(el('span', 'chip', nome)));
+                    const ddmm = pad(sd.getDate()) + '/' + pad(sd.getMonth() + 1);
+                    info.folgasEquipe.forEach(nome => {
+                        const row = el('div', 'swap-row');
+                        const nm = el('span', 'swap-name');
+                        nm.append(el('span', 'dot ok'), document.createTextNode(nome));
+                        const btn = el('button', 'sm swap-btn', 'Copiar pedido');
+                        btn.type = 'button';
+                        btn.onclick = async () => {
+                            const msg = info?.t === 'T'
+                                ? 'Fala ' + nome + ', tudo certo? Consegue cobrir meu plantão do dia ' + ddmm + ' (' + info.ini.slice(0, 5) + '–' + info.fim.slice(0, 5) + ')?'
+                                : 'Fala ' + nome + ', tudo certo? Consegue trocar escala comigo no dia ' + ddmm + '?';
+                            const ok = await copyText(msg);
+                            if (ok) {
+                                btn.textContent = 'Copiado!';
+                                btn.classList.add('copied');
+                                $('status').textContent = 'Pedido para ' + nome + ' copiado';
+                                setTimeout(() => {btn.textContent = 'Copiar pedido'; btn.classList.remove('copied')}, 1800);
+                            }
+                        };
+                        row.append(nm, btn);
+                        teamList.append(row);
+                    });
                 } else {
                     teamBox.hidden = true;
                 }
@@ -1189,27 +1984,84 @@
                     }
                     ul.append(li);
                 });
-                if (!evs.length) ul.append(el('li', 'muted', 'Sem compromissos neste dia.'));
+                if (!evs.length) ul.append(el('li', 'muted', 'Sem compromissos da agenda neste dia.'));
 
+                /* Painel 2: Conflitos e Alertas do Mês (Google Agenda + Interjornada < 11h) */
                 const cl = $('conflicts'); cl.textContent = '';
-                $('confTitle').textContent = 'Conflitos de ' + MESES[m];
-                conflicts.forEach(({k, e, info}) => {
-                    const li = el('li', 'item ' + e.nivel), b = el('button'), d = parse(k);
-                    b.textContent = SEM[d.getDay()] + ' ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + ' · ' + (e.nivel === 'warn' ? 'Possível: ' : 'Conflito: ') + e.t + ' · ' + when(e) + ' (expediente ' + info.ini + '–' + info.fim + ')';
-                    b.onclick = () => {sel = k; render(); $('dayTitle').scrollIntoView({block: 'center'})};
-                    const ig = el('button', 'acao', 'Ignorar');
-                    ig.onclick = () => {docs.ignorados = {...docs.ignorados, [e.id]: 1}; save(); render()};
-                    li.append(b, ig); cl.append(li);
+                $('confTitle').textContent = 'Conflitos e Alertas · ' + cap(MESES[m]);
+                const cBadge = $('confBadge');
+                if (monthAlerts.length) {
+                    cBadge.hidden = false;
+                    cBadge.className = 'pill ' + ((count.bad || count.rest) ? 'rest' : 'hol');
+                    cBadge.textContent = monthAlerts.length;
+                } else {
+                    cBadge.hidden = true;
+                }
+
+                monthAlerts.forEach(item => {
+                    const d = parse(item.k), prefix = SEM[d.getDay()] + ' ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + ' · ';
+                    if (item.type === 'rest') {
+                        const li = el('li', 'item rest'), b = el('button');
+                        b.type = 'button';
+                        const desc = item.rest.restMins <= 0
+                            ? 'Turnos sobrepostos (saída ' + item.rest.prevFim + ' → entrada ' + item.rest.curIni + ')'
+                            : 'Descanso < 11h: ' + fmtHours(item.rest.restMins) + ' (saída ' + item.rest.prevFim + ' → entrada ' + item.rest.curIni + ')';
+                        b.textContent = prefix + desc;
+                        b.onclick = () => {sel = item.k; render(); $('dayTitle').scrollIntoView({block: 'nearest'})};
+                        li.append(b);
+                        cl.append(li);
+                    } else {
+                        const {e, info: inf} = item;
+                        const li = el('li', 'item ' + e.nivel), b = el('button');
+                        b.type = 'button';
+                        b.textContent = prefix + (e.nivel === 'warn' ? 'Possível: ' : 'Conflito: ') + e.t + ' · ' + when(e) + ' (turno ' + inf.ini.slice(0, 5) + '–' + inf.fim.slice(0, 5) + ')';
+                        b.onclick = () => {sel = item.k; render(); $('dayTitle').scrollIntoView({block: 'nearest'})};
+                        const ig = el('button', 'acao', 'Ignorar');
+                        ig.type = 'button';
+                        ig.onclick = () => {docs.ignorados = {...docs.ignorados, [e.id]: 1}; save(); render()};
+                        li.append(b, ig);
+                        cl.append(li);
+                    }
                 });
-                if (!conflicts.length) {
-                    const msg = !count.T ? 'Cadastre seus dias de trabalho para ver os conflitos.' : !lastSync ? 'Entre com o Google para ver os conflitos.' : 'Nenhum conflito neste mês.';
+                if (!monthAlerts.length) {
+                    const msg = !count.T
+                        ? 'Cadastre ou sincronize seus turnos para verificar conflitos e descanso.'
+                        : !lastSync
+                            ? 'Nenhum alerta de descanso (< 11h). Conecte o Google Agenda para cruzar compromissos.'
+                            : 'Nenhum conflito ou alerta de interjornada neste mês.';
                     cl.append(el('li', 'muted', msg));
                 }
 
+                /* Estado dos botões do Google Agenda */
                 $('logout').hidden = !token;
                 $('login').textContent = token ? 'Atualizar agora' : 'Entrar com Google';
+                $('googleDot').className = 'dot' + (token ? ' ok' : (lastSync ? ' live' : ''));
+                $('quickGoogleLbl').textContent = token ? 'Atualizar Agenda' : 'Google Agenda';
                 document.querySelectorAll('[data-edit]').forEach(x => x.disabled = !ready);
             }
+
+            /* ---------- Modal de Ferramentas e Abas ---------- */
+            const toolsDlg = $('toolsDlg');
+            function switchTab(tabId) {
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    const active = btn.dataset.tab === tabId;
+                    btn.setAttribute('aria-pressed', active);
+                });
+                document.querySelectorAll('.dlg-pane').forEach(pane => {
+                    pane.hidden = pane.id !== tabId;
+                });
+            }
+            function openTools(tabId) {
+                if (tabId) switchTab(tabId);
+                if (toolsDlg.showModal) toolsDlg.showModal(); else toolsDlg.setAttribute('open', '');
+            }
+            function closeDlg(d) {if (d.close) d.close(); else d.removeAttribute('open')}
+            $('toolsBtn').onclick = () => openTools();
+            $('toolsClose').onclick = () => closeDlg(toolsDlg);
+            toolsDlg.addEventListener('click', e => {if (e.target === toolsDlg) closeDlg(toolsDlg)});
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.onclick = () => switchTab(btn.dataset.tab);
+            });
 
             /* ---------- Google Agenda ---------- */
             const SCOPE = 'https://www.googleapis.com/auth/calendar.readonly';
@@ -1246,14 +2098,15 @@
             async function sync() {
                 if (!token || syncing) return;
                 if (Date.now() >= token.until) return disconnect('O acesso venceu. Clique em Entrar com Google para atualizar.');
-                syncing = true; say('Buscando sua agenda…');
+                syncing = true; say('Buscando sua agenda…'); $('status').textContent = 'Sincronizando Google Agenda…';
                 const mine = token;
                 try {
                     const cals = (await get('/users/me/calendarList', {})).filter(c => c.selected || c.primary);
+                    const base = new Date();
                     const range = {
                         singleEvents: 'true', maxResults: '2500',
-                        timeMin: new Date(now.getFullYear(), now.getMonth() - 2, 1).toISOString(),
-                        timeMax: new Date(now.getFullYear(), now.getMonth() + 13, 1).toISOString()
+                        timeMin: new Date(base.getFullYear(), base.getMonth() - 2, 1).toISOString(),
+                        timeMax: new Date(base.getFullYear(), base.getMonth() + 13, 1).toISOString()
                     };
                     const all = [], failed = [];
                     for (const cal of cals) {
@@ -1262,27 +2115,42 @@
                     }
                     if (token !== mine) return;
                     events = all; lastSync = Date.now(); write(EV, {events, lastSync});
-                    say(all.length + ' compromissos, atualizado às ' + hm(lastSync) + '.' + (failed.length ? ' Não li: ' + failed.join(', ') + '.' : ''));
+                    const msg = all.length + ' compromissos, atualizado às ' + hm(lastSync) + '.' + (failed.length ? ' Não li: ' + failed.join(', ') + '.' : '');
+                    say(msg); $('status').textContent = 'Agenda Google atualizada às ' + hm(lastSync);
                 } catch (e) {
                     if (token !== mine) return;
                     if (e.status === 401) return disconnect('O acesso venceu. Clique em Entrar com Google para atualizar.');
-                    say(e.status === 403 ? 'O Google recusou. Confira se a Google Calendar API está ativada no seu projeto.' : 'Não consegui buscar a agenda. Confira sua internet e tente de novo.');
+                    const errMsg = e.status === 403 ? 'O Google recusou. Confira se a Google Calendar API está ativada.' : 'Não consegui buscar a agenda. Confira sua conexão.';
+                    say(errMsg); $('status').textContent = errMsg;
                 } finally {syncing = false}
                 render();
             }
-            $('login').onclick = () => {
+            function triggerGoogleAuth() {
                 if (token && Date.now() < token.until) return sync();
                 const id = $('cid').value.trim() || DEFAULT_GOOGLE_CLIENT_ID.trim();
-                if (!id) {$('setup').open = true; say('Falta o ID do cliente. Siga a configuração abaixo.'); $('cid').focus(); return }
-                if (location.protocol === 'file:') {say('Abra o site por http://localhost ou pelo seu domínio. O Google não aceita arquivo aberto direto.'); return }
-                if (!window.google?.accounts) {say('O login do Google ainda não carregou. Tente de novo em instantes.'); return }
+                if (!id) {
+                    openTools('tabGoogle');
+                    say('Informe o ID do cliente OAuth abaixo para conectar sua agenda.');
+                    $('cid').focus();
+                    return;
+                }
+                if (location.protocol === 'file:') {
+                    openTools('tabGoogle');
+                    say('Abra o site por http://localhost ou pelo seu domínio (GitHub Pages / Vercel). O Google não aceita file://.');
+                    return;
+                }
+                if (!window.google?.accounts) {
+                    say('O serviço de login do Google ainda está carregando. Tente novamente em instantes.');
+                    $('status').textContent = 'Aguardando script do Google…';
+                    return;
+                }
                 if (clientFor !== id) {
                     clientFor = id;
                     client = google.accounts.oauth2.initTokenClient({
                         client_id: id, scope: SCOPE,
                         callback: r => {
-                            if (r.error || !r.access_token) {say('O acesso à agenda não foi autorizado.'); return }
-                            if (!google.accounts.oauth2.hasGrantedAllScopes(r, SCOPE)) {say('Marque a permissão de ver a agenda na janela do Google.'); return }
+                            if (r.error || !r.access_token) {say('O acesso à agenda não foi autorizado.'); return}
+                            if (!google.accounts.oauth2.hasGrantedAllScopes(r, SCOPE)) {say('Marque a permissão de leitura da agenda na janela do Google.'); return}
                             token = {value: r.access_token, until: Date.now() + (Number(r.expires_in) - 60) * 1000};
                             try {sessionStorage.setItem(TK, JSON.stringify(token))} catch (e) { }
                             render(); sync();
@@ -1291,7 +2159,9 @@
                     });
                 }
                 client.requestAccessToken({prompt: ''});
-            };
+            }
+            $('login').onclick = triggerGoogleAuth;
+            $('quickGoogleBtn').onclick = triggerGoogleAuth;
             $('logout').onclick = () => {
                 events = []; lastSync = null;
                 try {localStorage.removeItem(EV)} catch (e) { }
@@ -1300,7 +2170,7 @@
             };
             $('cid').onchange = () => write(CID, $('cid').value.trim());
 
-            /* ---------- portabilidade (.ics e backup .json) ---------- */
+            /* ---------- Portabilidade (.ics, Backup .json e Importar JSON) ---------- */
             function downloadFile(name, content, mime) {
                 const blob = new Blob([content], {type: mime});
                 const url = URL.createObjectURL(blob);
@@ -1325,11 +2195,11 @@
                 const y = view.getFullYear(), m = view.getMonth();
                 const lastDay = new Date(y, m + 1, 0).getDate();
                 const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
-                const calTitle = 'Minha Escala - ' + MESES[m][0].toUpperCase() + MESES[m].slice(1) + ' ' + y;
+                const calTitle = 'Minha Escala - ' + cap(MESES[m]) + ' ' + y;
                 const lines = [
                     'BEGIN:VCALENDAR',
                     'VERSION:2.0',
-                    'PRODID:-//Minha Escala//Nexus Sync//PT-BR',
+                    'PRODID:-//Minha Escala v2//Nexus Sync//PT-BR',
                     'CALSCALE:GREGORIAN',
                     'METHOD:PUBLISH',
                     'X-WR-CALNAME:' + escIcs(calTitle)
@@ -1372,7 +2242,7 @@
                     lines.push('END:VEVENT');
                 }
                 if (!exported) {
-                    $('portMsg').textContent = 'Nenhum turno ou folga marcado neste mês para exportar.';
+                    $('portMsg').textContent = 'Nenhum turno ou folga marcado em ' + cap(MESES[m]) + ' para exportar.';
                     return;
                 }
                 lines.push('END:VCALENDAR');
@@ -1385,7 +2255,7 @@
             $('exportBackup').onclick = () => {
                 const backup = {
                     app: 'minha-escala',
-                    backupVersion: 1,
+                    backupVersion: 2,
                     exportedAt: new Date().toISOString(),
                     docs
                 };
@@ -1404,7 +2274,7 @@
                         const res = applyNexusPayload(parsed, {manual: true, force: true});
                         if (res.ok) {
                             $('portMsg').textContent = 'JSON do Nexus importado (' + res.updated + ' dia(s)).';
-                            $('status').textContent = 'Escala importada com sucesso';
+                            $('status').textContent = 'Escala importada';
                             return;
                         }
                     }
@@ -1412,7 +2282,7 @@
                         ? parsed.docs
                         : (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && Object.keys(parsed).some(k => k.startsWith('escala-') || k === 'nexus' || k === 'ignorados') ? parsed : null);
                     if (!rawDocs) {
-                        $('portMsg').textContent = 'Arquivo inválido. Selecione um backup da Minha escala (.json).';
+                        $('portMsg').textContent = 'Arquivo inválido. Selecione um backup .json da Minha escala.';
                         return;
                     }
                     const nextDocs = {};
@@ -1438,22 +2308,13 @@
                         }
                     }
                     docs = nextDocs;
-                    save(); render();
+                    save('Backup restaurado'); render();
                     $('portMsg').textContent = 'Backup restaurado com sucesso.';
                 } catch (err) {
                     $('portMsg').textContent = 'Não foi possível ler o arquivo JSON.';
                 }
             };
 
-            /* ---------- importação manual JSON do Nexus ---------- */
-            const dlg = $('importDlg');
-            $('importJsonBtn').onclick = () => {
-                $('importJsonMsg').textContent = '';
-                if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-                $('importJsonText').focus();
-            };
-            $('importJsonCancel').onclick = () => {if (dlg.close) dlg.close(); else dlg.removeAttribute('open')};
-            dlg.addEventListener('click', e => {if (e.target === dlg) $('importJsonCancel').click()});
             $('importJsonApply').onclick = () => {
                 const txt = $('importJsonText').value.trim();
                 if (!txt) {$('importJsonMsg').textContent = 'Cole o conteúdo JSON antes de aplicar.'; return}
@@ -1465,43 +2326,228 @@
                         res = applyNexusPayload(parsed, {manual: true, force: true});
                     }
                     if (!res.ok) {
-                        $('importJsonMsg').textContent = 'Formato inválido: verifique se o objeto contém o campo "days".';
+                        $('importJsonMsg').textContent = 'Formato inválido: verifique o objeto "days".';
                         return;
                     }
                     $('importJsonText').value = '';
-                    $('importJsonCancel').click();
-                    $('status').textContent = 'JSON importado (' + res.updated + ' dia(s) atualizados).';
+                    $('importJsonMsg').textContent = 'Importado com sucesso (' + res.updated + ' dia(s)).';
+                    $('status').textContent = 'JSON importado (' + res.updated + ' dia(s))';
+                    closeDlg(toolsDlg);
                 } catch (err) {
-                    $('importJsonMsg').textContent = 'JSON malformado. Confira se copiou todo o texto corretamente.';
+                    $('importJsonMsg').textContent = 'JSON malformado. Confira o texto colado.';
                 }
             };
 
-            function boot() {
-                docs = read(LS, {});
-                const c = read(EV, null); if (c) {events = c.events; lastSync = c.lastSync; say('Última atualização às ' + hm(lastSync) + ' de ' + dmy(lastSync) + '.')}
-                $('cid').value = read(CID, '');
-                if (DEFAULT_GOOGLE_CLIENT_ID.trim()) $('cid').placeholder = 'Usando ID padrão da equipe (opcional sobrescrever)';
-                $('origin').textContent = location.protocol === 'file:' ? 'http://localhost:8000' : location.origin;
-                try {const t = JSON.parse(sessionStorage.getItem(TK)); if (t && t.until > Date.now()) token = t} catch (e) { }
-                ready = true; render(); sync();
-                window.dispatchEvent(new CustomEvent('nexus-escala-ready', {detail: {syncedAt: docs.nexus?.syncedAt || 0}}));
-                setInterval(sync, 5 * 60 * 1000);
-                document.addEventListener('visibilitychange', () => {if (!document.hidden && Date.now() - lastSync > 60000) sync()});
+            /* ---------- Sincronização PC -> Celular via QR Code (#import=...) ---------- */
+            function toB64Url(bytes) {
+                let bin = '';
+                for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+                return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            }
+            function fromB64Url(str) {
+                const clean = str.trim();
+                const b64 = clean.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((clean.length + 3) % 4);
+                const bin = atob(b64);
+                const out = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+                return out;
+            }
+            function packMonth(ym) {
+                const dias = docs['escala-' + ym]?.dias || {};
+                const people = [], hours = [], labels = [];
+                const idxOf = (arr, val) => {let i = arr.indexOf(val); if (i < 0) {i = arr.length; arr.push(val)} return i};
+                const d = {};
+                for (const [dd, info] of Object.entries(dias)) {
+                    if (!info) continue;
+                    const tCode = info.t === 'T' ? 1 : info.t === 'F' ? 2 : 0;
+                    const hIdx = info.t === 'T' ? idxOf(hours, info.ini.slice(0, 5) + '-' + info.fim.slice(0, 5)) : -1;
+                    const lIdx = info.label ? idxOf(labels, info.label) : -1;
+                    const hol = info.isHoliday ? 1 : 0;
+                    const team = info.folgasEquipe?.length ? info.folgasEquipe.map(n => idxOf(people, n)) : [];
+                    d[dd] = [tCode, hIdx, lIdx, hol, team];
+                }
+                return {
+                    v: 2,
+                    m: ym,
+                    u: docs.nexus?.user || '',
+                    s: docs.nexus?.syncedAt || Date.now(),
+                    p: people,
+                    h: hours,
+                    l: labels,
+                    d
+                };
+            }
+            function unpackMonth(pk) {
+                if (pk && pk.days && typeof pk.days === 'object') return pk;
+                if (!pk || !/^\d{4}-\d{2}$/.test(pk.m) || typeof pk.d !== 'object') return null;
+                const days = {};
+                for (const [dd, arr] of Object.entries(pk.d)) {
+                    if (!/^\d{2}$/.test(dd) || !Array.isArray(arr)) continue;
+                    const [tCode, hIdx, lIdx, hol, teamIdx] = arr;
+                    const item = {};
+                    if (tCode === 1) {
+                        const [ini, fim] = String(pk.h?.[hIdx] || '08:00-18:00').split('-');
+                        item.t = 'T'; item.ini = ini; item.fim = fim;
+                    } else if (tCode === 2) {
+                        item.t = 'F';
+                    }
+                    if (lIdx >= 0 && pk.l?.[lIdx]) item.label = pk.l[lIdx];
+                    if (hol) item.isHoliday = true;
+                    if (Array.isArray(teamIdx) && teamIdx.length) {
+                        item.folgasEquipe = teamIdx.map(i => pk.p?.[i]).filter(Boolean);
+                    }
+                    days[pk.m + '-' + dd] = item;
+                }
+                return {
+                    version: 1,
+                    syncedAt: Number(pk.s) || Date.now(),
+                    sourceMonth: pk.m,
+                    user: pk.u || '',
+                    days
+                };
+            }
+            async function encodeImportToken(obj) {
+                const raw = new TextEncoder().encode(JSON.stringify(obj));
+                if (typeof CompressionStream !== 'undefined') {
+                    try {
+                        const cs = new CompressionStream('deflate-raw');
+                        const writer = cs.writable.getWriter();
+                        writer.write(raw); writer.close();
+                        const buf = await new Response(cs.readable).arrayBuffer();
+                        return 'z.' + toB64Url(new Uint8Array(buf));
+                    } catch (e) { }
+                }
+                return 'j.' + toB64Url(raw);
+            }
+            async function decodeImportToken(token) {
+                const t = decodeURIComponent(token.trim());
+                if (t.startsWith('z.')) {
+                    const bytes = fromB64Url(t.slice(2));
+                    const ds = new DecompressionStream('deflate-raw');
+                    const writer = ds.writable.getWriter();
+                    writer.write(bytes); writer.close();
+                    const buf = await new Response(ds.readable).arrayBuffer();
+                    return JSON.parse(new TextDecoder().decode(buf));
+                }
+                const clean = t.startsWith('j.') ? t.slice(2) : t;
+                return JSON.parse(new TextDecoder().decode(fromB64Url(clean)));
             }
 
-            /* ---------- controles ---------- */
+            const qrDlg = $('qrDlg');
+            let currentQrLink = '';
+            async function updateQrView() {
+                const ym = mkey(view);
+                const packed = packMonth(ym);
+                const dayCount = Object.keys(packed.d).length;
+                const box = $('qrBox'), msg = $('qrMsg');
+                box.textContent = '';
+
+                if (!dayCount) {
+                    box.append(el('p', 'muted', 'Nenhum turno ou folga registrado em ' + cap(MESES[view.getMonth()]) + ' ' + view.getFullYear() + '.'));
+                    msg.textContent = 'Preencha ou sincronize o mês antes de gerar o QR Code.';
+                    currentQrLink = '';
+                    $('qrCopyLink').disabled = true;
+                    return;
+                }
+
+                $('qrCopyLink').disabled = false;
+                const tokenStr = await encodeImportToken(packed);
+                const base = ($('qrBaseUrl').value.trim() || (location.origin + location.pathname)).replace(/#.*$/, '');
+                currentQrLink = base + '#import=' + tokenStr;
+
+                if (typeof window.qrcode !== 'function') {
+                    box.append(el('p', 'muted', 'Biblioteca de QR Code indisponível offline. Use o botão "Copiar link" abaixo.'));
+                    msg.textContent = dayCount + ' dia(s) compactados no link.';
+                    return;
+                }
+                try {
+                    const qr = window.qrcode(0, currentQrLink.length > 750 ? 'L' : 'M');
+                    qr.addData(currentQrLink);
+                    qr.make();
+                    const tpl = document.createElement('template');
+                    tpl.innerHTML = qr.createSvgTag({cellSize: 5, margin: 2, scalable: true});
+                    const svg = tpl.content.querySelector('svg');
+                    if (svg) box.append(svg);
+                    msg.textContent = cap(MESES[view.getMonth()]) + ' ' + view.getFullYear() + ' · ' + dayCount + ' dia(s) incluídos';
+                } catch (err) {
+                    box.append(el('p', 'muted', 'Mês muito extenso para o QR Code. Use o botão "Copiar link" abaixo.'));
+                    msg.textContent = dayCount + ' dia(s) prontos no link.';
+                }
+            }
+            $('qrBtn').onclick = () => {
+                const isFile = location.protocol === 'file:';
+                $('qrFileWarn').hidden = !isFile;
+                if (!$('qrBaseUrl').value) {
+                    $('qrBaseUrl').value = isFile ? 'https://seu-usuario.github.io/minha-escala/' : (location.origin + location.pathname);
+                }
+                if (qrDlg.showModal) qrDlg.showModal(); else qrDlg.setAttribute('open', '');
+                updateQrView();
+            };
+            $('qrBaseUrl').oninput = () => updateQrView();
+            $('qrLib')?.addEventListener('load', () => {if (qrDlg.open) updateQrView()});
+            $('qrClose').onclick = () => closeDlg(qrDlg);
+            qrDlg.addEventListener('click', e => {if (e.target === qrDlg) closeDlg(qrDlg)});
+            $('qrCopyLink').onclick = async () => {
+                if (!currentQrLink) return;
+                if (await copyText(currentQrLink)) {
+                    $('qrMsg').textContent = 'Link copiado para a área de transferência!';
+                }
+            };
+
+            const hashDlg = $('hashImportDlg');
+            let pendingHashPayload = null;
+            async function checkUrlImportHash() {
+                if (!location.hash.startsWith('#import=')) return;
+                const rawToken = location.hash.slice(8);
+                history.replaceState(null, '', location.pathname + location.search);
+                if (!rawToken) return;
+                try {
+                    const decoded = await decodeImportToken(rawToken);
+                    const payload = unpackMonth(decoded);
+                    if (!payload || !payload.days) throw new Error('invalid');
+                    const entriesCount = Object.keys(payload.days).length;
+                    const [sy, sm] = (payload.sourceMonth || '').split('-').map(Number);
+                    const mLabel = (sy && sm) ? (cap(MESES[sm - 1]) + ' de ' + sy) : 'mês recebido';
+                    pendingHashPayload = payload;
+                    $('hashImportDesc').textContent = 'Recebida a escala de ' + mLabel
+                        + (payload.user ? ' (' + payload.user + ')' : '')
+                        + ' com ' + entriesCount + ' dia(s) registrados, incluindo folgas da equipe. Deseja salvar neste dispositivo?';
+                    if (hashDlg.showModal) hashDlg.showModal(); else hashDlg.setAttribute('open', '');
+                } catch (err) {
+                    $('status').textContent = 'Link de importação inválido ou corrompido.';
+                }
+            }
+            $('hashImportCancel').onclick = () => {pendingHashPayload = null; closeDlg(hashDlg)};
+            $('hashImportConfirm').onclick = () => {
+                if (!pendingHashPayload) return;
+                if (pendingHashPayload.sourceMonth) {
+                    docs['escala-' + pendingHashPayload.sourceMonth] = {dias: {}};
+                }
+                const res = applyNexusPayload(pendingHashPayload, {manual: true, force: true, silentDiff: true});
+                pendingHashPayload = null;
+                closeDlg(hashDlg);
+                if (res.ok) save('Escala importada via QR Code');
+            };
+            window.addEventListener('hashchange', checkUrlImportHash);
+
+            /* ---------- Controles de Edição e Inicialização ---------- */
             SEM.forEach((s, i) => {
-                $('dows').append(el('div', 'dow', s));
-                const l = el('label'), c = el('input'); c.type = 'checkbox'; c.id = 'w' + i; c.checked = i > 0 && i < 6;
+                const isWknd = i === 0 || i === 6;
+                $('dows').append(el('div', 'dow' + (isWknd ? ' wknd' : ''), s));
+                const l = el('label'), c = el('input');
+                c.type = 'checkbox'; c.id = 'w' + i; c.checked = i > 0 && i < 6;
                 l.append(c, document.createTextNode(s)); $('week').append(l);
             });
             $('from').value = key(now);
             $('to').value = key(new Date(now.getFullYear(), now.getMonth() + 2, 0));
             const go = n => {view = new Date(view.getFullYear(), view.getMonth() + n, 1); sel = key(view); render()};
-            $('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
-            $('todayBtn').onclick = () => {view = new Date(now.getFullYear(), now.getMonth(), 1); sel = key(now); render()};
+            $('prev').onclick = () => go(-1);
+            $('next').onclick = () => go(1);
+            $('todayBtn').onclick = () => {const t = new Date(); view = new Date(t.getFullYear(), t.getMonth(), 1); sel = key(t); render()};
             $('paint').onclick = () => {painting = !painting; $('paint').setAttribute('aria-pressed', painting); $('paintHint').hidden = !painting};
-            $('setT').onclick = () => mark(sel, 'T'); $('setF').onclick = () => mark(sel, 'F'); $('setN').onclick = () => mark(sel, null);
+            $('setT').onclick = () => mark(sel, 'T');
+            $('setF').onclick = () => mark(sel, 'F');
+            $('setN').onclick = () => mark(sel, null);
             ['dIni', 'dFim'].forEach(id => $(id).onchange = () => {
                 const cur = dayInfo(sel);
                 if (cur?.t !== 'T' || !$('dIni').value || !$('dFim').value) return;
@@ -1517,8 +2563,8 @@
             };
             $('fill').onclick = () => {
                 const a = $('from').value, b = $('to').value, msg = $('fillMsg');
-                if (!a || !b || b < a) {msg.textContent = 'Confira as datas: a final precisa ser igual ou posterior à inicial.'; return }
-                if ((parse(b) - parse(a)) / 864e5 > 400) {msg.textContent = 'Preencha no máximo um ano por vez.'; return }
+                if (!a || !b || b < a) {msg.textContent = 'A data final precisa ser igual ou posterior à inicial.'; return}
+                if ((parse(b) - parse(a)) / 864e5 > 400) {msg.textContent = 'Preencha no máximo um ano por vez.'; return}
                 const h = formHours(); let n = 0;
                 for (let d = parse(a); key(d) <= b; d = addDays(d, 1), n++) {
                     const dk = key(d), cur = dayInfo(dk);
@@ -1527,9 +2573,40 @@
                 }
                 save();
                 view = new Date(parse(a).getFullYear(), parse(a).getMonth(), 1); sel = a;
-                msg.textContent = n + ' dias preenchidos. Ajuste trocas e feriados tocando no dia.';
+                msg.textContent = n + ' dias preenchidos.';
                 render();
             };
+
+            function boot() {
+                docs = read(LS, {});
+                const c = read(EV, null);
+                if (c) {
+                    events = c.events || [];
+                    lastSync = c.lastSync;
+                    if (lastSync) say('Última atualização às ' + hm(lastSync) + ' de ' + dmy(lastSync) + '.');
+                }
+                $('cid').value = read(CID, '');
+                if (DEFAULT_GOOGLE_CLIENT_ID.trim()) {
+                    $('cid').placeholder = 'Usando ID padrão da equipe (opcional sobrescrever)';
+                    $('cidHint').textContent = 'Um ID padrão da equipe já está configurado no código. Preencha abaixo apenas se quiser usar outro projeto.';
+                }
+                $('origin').textContent = location.protocol === 'file:' ? 'http://localhost:8000' : location.origin;
+                try {const t = JSON.parse(sessionStorage.getItem(TK)); if (t && t.until > Date.now()) token = t} catch (e) { }
+                ready = true;
+                render();
+                checkUrlImportHash();
+                sync();
+                window.dispatchEvent(new CustomEvent('nexus-escala-ready', {detail: {syncedAt: docs.nexus?.syncedAt || 0, version: 2}}));
+                setInterval(renderNowCard, 30 * 1000);
+                setInterval(sync, 5 * 60 * 1000);
+                document.addEventListener('visibilitychange', () => {
+                    if (!document.hidden) {
+                        renderNowCard();
+                        if (lastSync && Date.now() - lastSync > 60000) sync();
+                    }
+                });
+            }
+
             boot();
         })();
     </script>
